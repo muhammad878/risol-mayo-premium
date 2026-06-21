@@ -138,17 +138,8 @@
                                     </td>
                                 </tr>
                                 @php 
-                                    $tax = $subtotal * 0.11; 
-                                    $serviceFee = 50000;
+                                    $serviceFee = 5000;
                                 @endphp
-                                <tr>
-                                    <td colspan="4" class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium text-gray-700">
-                                        Pajak (11%)
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                        Rp {{ number_format($tax, 0, ',', '.') }}
-                                    </td>
-                                </tr>
                                 <tr>
                                     <td colspan="4" class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium text-gray-700">
                                         Biaya Layanan

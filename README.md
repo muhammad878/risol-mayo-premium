@@ -1,110 +1,93 @@
-# Sistem Pemesanan Tiket Konser Online
+# 🥟 Risol Mayo Premium
 
-Selamat datang di **Sistem Pemesanan Tiket Konser Online** berbasis Laravel! Proyek ini dirancang untuk memudahkan pembelian tiket konser secara digital, baik untuk pengguna umum, event organizer (EO), maupun admin sistem.
+Sistem pemesanan risol mayo berbasis web yang dibangun dengan **Laravel 11** dan **Midtrans** sebagai payment gateway.
 
----
+## ✨ Fitur Utama
 
-## 🚀 Deskripsi Singkat
-Aplikasi ini memungkinkan pengguna untuk:
-- Menjelajah dan membeli tiket konser secara online
-- Mengelola event dan penjualan tiket (untuk EO)
-- Melakukan monitoring dan manajemen sistem (untuk Admin)
-
-Dengan fitur lengkap, tampilan modern, dan keamanan terjamin.
-
----
-
-## 🎯 Fitur Utama Berdasarkan Role
-
-### 👤 **User (Pembeli Tiket)**
-- Registrasi & Login
-- Verifikasi email & reset password
-- Edit profil & ubah password
-- Jelajah & cari event konser
-- Lihat detail event & kategori
-- Tambah tiket ke keranjang
-- Checkout & pembayaran (termasuk payment gateway)
-- Upload bukti pembayaran (jika manual)
-- Mendapatkan e-ticket digital
-- Riwayat transaksi & status pembayaran
-- Notifikasi email terkait pesanan
-
-### 🎤 **Event Organizer (EO)**
-- Registrasi & login EO
-- Dashboard EO (statistik penjualan, notifikasi)
-- Manajemen event (buat, edit, hapus event)
-- Manajemen tiket (jenis, harga, stok)
-- Laporan penjualan & komisi
-- Export data penjualan ke Excel
-- Notifikasi status event & penjualan
-
-### 🛡️ **Admin**
-- Login admin
-- Dashboard admin (statistik global, notifikasi)
-- Manajemen user & EO (aktif/nonaktif, hapus)
-- Manajemen event & kategori (validasi, edit, hapus)
-- Laporan transaksi & komisi seluruh sistem
-- Export laporan ke Excel
-- Monitoring aktivitas sistem
-- Pengaturan aplikasi (jika ada)
-
----
+- 🛒 **Pemesanan Online** — Pilih menu risol, tambah ke keranjang, dan lakukan checkout
+- 💳 **Pembayaran via Midtrans** — Mendukung transfer bank, GoPay, OVO, DANA, QRIS
+- 🧾 **Struk Digital** — Tampilan struk pesanan bergaya thermal receipt
+- 👤 **Multi Role** — Pelanggan, Penjual (Admin Dapur), dan Admin
+- 📦 **Manajemen Pesanan** — Admin dapat memverifikasi dan mengubah status pembayaran
+- 📋 **Riwayat Pesanan** — Pelanggan dapat melihat histori dan detail pesanan
 
 ## 🛠️ Teknologi yang Digunakan
-- **Laravel** (Backend & Routing)
-- **Blade** (Template Engine)
-- **Tailwind CSS** (Styling)
-- **Maatwebsite/Laravel-Excel** (Export Excel)
-- **SQLite/MySQL** (Database)
-- **Jetstream & Fortify** (Autentikasi)
-- **Livewire** (Jika diaktifkan)
+
+| Teknologi | Kegunaan |
+|-----------|----------|
+| Laravel 11 | Backend & routing |
+| Jetstream + Fortify | Autentikasi (bcrypt) |
+| Midtrans Snap | Payment gateway |
+| SQLite | Database |
+| Tailwind CSS | Styling |
+| Vite | Build tool frontend |
+
+## 🔐 Algoritma yang Digunakan
+
+| Algoritma | Digunakan untuk |
+|-----------|----------------|
+| **bcrypt** | Hashing password pengguna |
+| **MD5** | Generate kode tiket/pesanan unik |
+| **SHA-512** | Verifikasi webhook Midtrans |
+| **CRC32** | Penentuan ikon kategori konsisten |
+| **PRNG** | Nomor order unik berbasis timestamp |
+| **SQL ORDER BY** | Pengurutan data menu & transaksi |
+
+## ⚙️ Cara Instalasi
+
+```bash
+# 1. Clone repository
+git clone https://github.com/USERNAME/risol-mayo-premium.git
+cd risol-mayo-premium
+
+# 2. Install dependensi PHP
+composer install
+
+# 3. Install dependensi Node.js
+npm install
+
+# 4. Buat file .env
+cp .env.example .env
+php artisan key:generate
+
+# 5. Buat database & jalankan migrasi
+touch database/database.sqlite
+php artisan migrate --seed
+
+# 6. Jalankan server
+php artisan serve
+npm run dev
+```
+
+## 🔑 Konfigurasi .env
+
+```env
+APP_NAME="Risol Mayo Premium"
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=sqlite
+
+MIDTRANS_SERVER_KEY=your-server-key
+MIDTRANS_CLIENT_KEY=your-client-key
+MIDTRANS_IS_PRODUCTION=false
+```
+
+## 👤 Akun Default (Setelah Seeder)
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@example.com | password |
+| Penjual | eo@example.com | password |
+| Pelanggan | user@example.com | password |
+
+## 📸 Screenshot
+
+> Tambahkan screenshot halaman utama, checkout, dan struk di sini
+
+## 📄 Lisensi
+
+Project ini dibuat untuk keperluan tugas kuliah.
 
 ---
 
-## ⚡ Cara Instalasi & Menjalankan
-
-1. **Clone repository**
-   ```bash
-   git clone <url-repo-anda>
-   cd PENGEMBANGAN-SISTEM-PEMESANAN-TIKET-KONSER-ONLINE-MENGGUNAKAN-LARAVEL
-   ```
-2. **Install dependency**
-   ```bash
-   composer install
-   npm install && npm run dev
-   ```
-3. **Copy file environment**
-   ```bash
-   cp .env.example .env
-   ```
-4. **Generate key**
-   ```bash
-   php artisan key:generate
-   ```
-5. **Migrasi & seeder database**
-   ```bash
-   php artisan migrate --seed
-   ```
-6. **Jalankan server lokal**
-   ```bash
-   php artisan serve
-   ```
-7. **Akses aplikasi**
-   Buka browser ke [http://127.0.0.1:8000](http://127.0.0.1:8000)
-
----
-
-## 📸 Tampilan Antarmuka
-- Dashboard User, EO, dan Admin yang modern & responsif
-- Navigasi mudah, filter event, dan riwayat transaksi
-- Export laporan ke Excel hanya dengan satu klik
-
----
-
-## 🤝 Kontribusi & Kontak
-- Pull request & issue sangat diterima!
-- Untuk pertanyaan, silakan hubungi: [email@domain.com]
-
----
-
-Selamat menggunakan dan semoga sukses dengan event Anda! 🎉
+Made with ❤️ by [Nama Anda]

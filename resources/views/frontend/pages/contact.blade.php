@@ -114,9 +114,9 @@
                             <div class="ml-4">
                                 <h3 class="text-xl font-bold text-slate-800">Alamat</h3>
                                 <p class="mt-2 text-slate-600 leading-relaxed">
-                                    Jl. Musik Raya No. 88<br>
-                                    Jakarta Selatan, DKI Jakarta<br>
-                                    Indonesia 12345
+                                    Ds. Rengging, RT 09/RW 02<br>
+                                    Pecangaan, Jepara<br>
+                                    Jawa Tengah, Indonesia
                                 </p>
                             </div>
                         </div>
@@ -133,8 +133,7 @@
                             <div class="ml-4">
                                 <h3 class="text-xl font-bold text-slate-800">Email</h3>
                                 <p class="mt-2 text-slate-600 leading-relaxed">
-                                    Bantuan Pelanggan: <a href="mailto:help@konserkuy.com" class="text-primary-600 hover:text-primary-700 transition-colors">help@konserkuy.com</a><br>
-                                    Info Bisnis: <a href="mailto:info@konserkuy.com" class="text-primary-600 hover:text-primary-700 transition-colors">info@konserkuy.com</a>
+                                    <a href="mailto:info@risolmayopremium.id" class="text-primary-600 hover:text-primary-700 transition-colors">info@risolmayopremium.id</a>
                                 </p>
                             </div>
                         </div>
@@ -151,8 +150,9 @@
                             <div class="ml-4">
                                 <h3 class="text-xl font-bold text-slate-800">Telepon</h3>
                                 <p class="mt-2 text-slate-600 leading-relaxed">
-                                    Bantuan Pelanggan: <a href="tel:+6281234567890" class="text-primary-600 hover:text-primary-700 transition-colors">+62 812-3456-7890</a><br>
-                                    Kantor: <a href="tel:+6281234567899" class="text-primary-600 hover:text-primary-700 transition-colors">+62 812-3456-7899</a>
+                                    <a href="tel:+6285950109136" class="text-primary-600 hover:text-primary-700 transition-colors">+62 859 5010 9136</a>
+                                    <span class="text-slate-500"> · </span>
+                                    <a href="https://wa.me/6285950109136" target="_blank" rel="noopener" class="text-primary-600 hover:text-primary-700 transition-colors">WhatsApp</a>
                                 </p>
                             </div>
                         </div>

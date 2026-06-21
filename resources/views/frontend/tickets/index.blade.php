@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Tiket Saya - KonserKUY')
+@section('title', 'Pesanan Saya - Risol Mayo Premium')
 
 @section('content')
 <div class="bg-slate-50 py-12">
@@ -8,8 +8,8 @@
         <div class="max-w-6xl mx-auto">
             <!-- Page Title -->
             <div class="mb-8">
-                <h1 class="text-3xl font-bold text-gradient mb-2">Tiket Saya</h1>
-                <p class="text-gray-600">Kelola dan lihat tiket konser yang sudah Anda beli</p>
+                <h1 class="text-3xl font-bold text-gradient mb-2">Pesanan Saya</h1>
+                <p class="text-gray-600">Kelola dan lihat pesanan risol yang sudah Anda beli</p>
             </div>
 
             @if(isset($error))
@@ -28,7 +28,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="text-sm text-gray-500">Total Tiket</div>
+                            <div class="text-sm text-gray-500">Total Pesanan</div>
                             <div class="text-xl font-bold">{{ $totalTickets ?? 0 }}</div>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="text-sm text-gray-500">Tiket Aktif</div>
+                            <div class="text-sm text-gray-500">Pesanan Aktif</div>
                             <div class="text-xl font-bold">{{ $activeTickets ?? 0 }}</div>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="text-sm text-gray-500">Tiket Terpakai</div>
+                            <div class="text-sm text-gray-500">Pesanan Selesai</div>
                             <div class="text-xl font-bold">{{ $usedTickets ?? 0 }}</div>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
             <!-- Tickets List -->
             <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
                 <div class="p-6 border-b border-gray-200">
-                    <h2 class="text-xl font-bold text-gray-800">Daftar Tiket</h2>
+                    <h2 class="text-xl font-bold text-gray-800">Daftar Pesanan</h2>
                 </div>
                 
                 @if(isset($tickets) && $tickets->count() > 0)
@@ -86,18 +86,18 @@
                                 <div class="p-4">
                                     <h3 class="text-lg font-semibold text-gray-800 mb-2">
                                         @if(isset($ticket->order) && isset($ticket->order->event))
-                                            {{ $ticket->order->event->title ?? 'Konser' }}
+                                            {{ $ticket->order->event->title ?? 'Risol' }}
                                         @else
-                                            {{ 'Konser #' . $ticket->code }}
+                                            {{ 'Pesanan #' . $ticket->code }}
                                         @endif
                                     </h3>
                                     
                                     <div class="text-sm text-gray-600 mb-4">
                                         <p class="mb-1">
-                                            <span class="font-medium">Kode Tiket:</span> {{ $ticket->code }}
+                                            <span class="font-medium">Kode Pesanan:</span> {{ $ticket->code }}
                                         </p>
                                         <p class="mb-1">
-                                            <span class="font-medium">Tanggal Acara:</span>
+                                            <span class="font-medium">Tanggal Rilis:</span>
                                             @if(isset($ticket->event_date))
                                                 {{ \Carbon\Carbon::parse($ticket->event_date)->format('j F Y, H:i') }}
                                             @elseif(isset($ticket->order) && isset($ticket->order->event) && isset($ticket->order->event->date))
@@ -123,8 +123,8 @@
                                     </div>
                                     
                                     <div class="flex justify-between mt-4">
-                                        <a href="{{ route('ticket.view', $ticket->id) }}" class="text-sm text-pink-600 hover:text-pink-800">
-                                            Lihat Detail
+                                        <a href="{{ route('ticket.view', $ticket->id) }}" class="text-sm text-amber-600 hover:text-amber-800 font-medium">
+                                            Lihat Detail Pesanan
                                         </a>
                                     </div>
                                 </div>
@@ -139,10 +139,10 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-medium text-gray-900 mb-1">Tidak ada tiket ditemukan</h3>
-                        <p class="text-gray-500 mb-6">Anda belum memiliki tiket.</p>
-                        <a href="{{ route('events') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
-                            Lihat Konser
+                        <h3 class="text-lg font-medium text-gray-900 mb-1">Tidak ada pesanan ditemukan</h3>
+                        <p class="text-gray-500 mb-6">Anda belum memiliki pesanan risol.</p>
+                        <a href="{{ route('events') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500">
+                            Lihat Menu Risol
                         </a>
                     </div>
                 @endif
@@ -150,7 +150,7 @@
             
             <!-- Back to Dashboard -->
             <div class="text-center">
-                <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
+                <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" />
                     </svg>

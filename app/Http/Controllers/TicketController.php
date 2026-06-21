@@ -52,7 +52,10 @@ class TicketController extends Controller
      */
     public function show(ETicket $ticket)
     {
-        $this->authorizeForUser(auth()->user(), 'view', $ticket);
+        // Simple ownership check — abort if this ticket doesn't belong to the current user
+        if ($ticket->user_id !== auth()->id()) {
+            abort(403, 'Anda tidak memiliki akses untuk melihat pesanan ini.');
+        }
 
         // Load all relations, checking what's available
         if (Schema::hasColumn('e_tickets', 'order_id')) {
@@ -74,7 +77,10 @@ class TicketController extends Controller
      */
     public function download(ETicket $ticket)
     {
-        $this->authorizeForUser(auth()->user(), 'download', $ticket);
+        // Simple ownership check — abort if this ticket doesn't belong to the current user
+        if ($ticket->user_id !== auth()->id()) {
+            abort(403, 'Anda tidak memiliki akses untuk mengunduh pesanan ini.');
+        }
 
         // Load all relations, checking what's available
         if (Schema::hasColumn('e_tickets', 'order_id')) {

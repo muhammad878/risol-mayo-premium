@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'KonserKUY') }} - @yield('title', 'Platform Ticketing Konser #1 di Indonesia')</title>
+    <title>{{ config('app.name', 'Risol Mayo Premium') }} - @yield('title', 'Risol Mayo Gurih & Renyah — Pesan Online')</title>
     
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">

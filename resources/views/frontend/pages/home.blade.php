@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Beranda - KonserKUY')
+@section('title', 'Beranda - Risol Mayo Premium')
 
 @section('content')
 <div class="bg-gray-50">
@@ -17,13 +17,13 @@
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 mb-8 md:mb-0 animate-fade-in-up">
                     <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-6 animate-pulse">
-                        🎵 #RasakanEuforia 🎉
+                        🥟 #RisolMayoPremium 🍳
                     </div>
-                    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-white drop-shadow-lg">Temukan Konser <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-pink-400 font-black">Terbaik</span> di KonserKUY</h1>
-                    <p class="text-lg mb-8 text-white/90 max-w-lg font-medium">Platform ticketing konser #1 di Indonesia dengan jaminan tiket asli dan proses pembelian yang mudah</p>
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-white drop-shadow-lg"><span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-amber-200 font-black">Risol Mayo Premium</span> — Gurih & Renyah</h1>
+                    <p class="text-lg mb-8 text-white/90 max-w-lg font-medium">Risol mayo premium homemade, isian melimpah, kulit renyah. Pesan online, diantar hangat ke rumah Anda!</p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="{{ route('events') }}" class="group bg-white text-red-600 px-6 py-3 rounded-full font-medium text-center hover:bg-gray-100 transition flex items-center justify-center gap-2">
-                            Lihat Semua Konser
+                        <a href="{{ route('events') }}" class="group bg-white text-amber-700 px-6 py-3 rounded-full font-medium text-center hover:bg-gray-100 transition flex items-center justify-center gap-2">
+                            Lihat Menu Risol
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
@@ -37,21 +37,21 @@
                     <div class="flex flex-wrap gap-8 mt-12 rounded-xl backdrop-blur-sm p-5 border border-white/20 bg-gradient-to-r from-primary-600/20 to-accent-600/20">
                         <div class="animate-fade-in-up" style="animation-delay: 200ms">
                             <p class="text-3xl font-bold text-white drop-shadow-lg">500+</p>
-                            <p class="text-white text-sm font-medium">Konser Setiap Bulan</p>
+                            <p class="text-white text-sm font-medium">Varian Menu</p>
                         </div>
                         <div class="animate-fade-in-up" style="animation-delay: 400ms">
-                            <p class="text-3xl font-bold text-white drop-shadow-lg">50.000+</p>
-                            <p class="text-white text-sm font-medium">Pengguna Aktif</p>
+                            <p class="text-3xl font-bold text-white drop-shadow-lg">5.000+</p>
+                            <p class="text-white text-sm font-medium">Pelanggan Puas</p>
                         </div>
                         <div class="animate-fade-in-up" style="animation-delay: 600ms">
                             <p class="text-3xl font-bold text-white drop-shadow-lg">100%</p>
-                            <p class="text-white text-sm font-medium">Jaminan Tiket</p>
+                            <p class="text-white text-sm font-medium">Bahan Segar</p>
                         </div>
                     </div>
                 </div>
                 <div class="md:w-1/2 relative animate-fade-in-up" style="animation-delay: 300ms">
                     <div class="absolute inset-0 bg-gradient-to-r from-primary-600/30 to-accent-600/30 rounded-lg backdrop-blur-sm transform rotate-3 scale-105"></div>
-                    <img src="{{ asset('images/hero-image.jpg') }}" alt="KonserKUY Hero" class="rounded-lg shadow-2xl max-w-full h-auto relative z-10 transform transition-all hover:scale-105 hover:-rotate-2 duration-500">
+                    <img src="{{ asset('images/risol-hero.png') }}" alt="Risol Mayo Premium — gurih dan renyah" class="rounded-2xl shadow-2xl max-w-full h-auto max-h-[420px] object-cover relative z-10 transform transition-all hover:scale-105 hover:-rotate-2 duration-500" width="600" height="420" loading="eager">
                     
                     <!-- Floating Elements -->
                     <div class="absolute -top-8 -left-8 bg-white p-4 rounded-xl shadow-xl animate-float z-20 transform rotate-3 border-l-4 border-primary-500 hover:scale-110 transition-transform cursor-pointer">
@@ -62,7 +62,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <p class="text-xs text-gray-500 font-medium">Tiket Terjual</p>
+                                <p class="text-xs text-gray-500 font-medium">Risol Terjual</p>
                                 <p class="text-sm font-bold text-gray-800">12.5K+</p>
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <p class="text-xs text-gray-600 font-medium">Tiket Asli</p>
+                                <p class="text-xs text-gray-600 font-medium">Rasa Autentik</p>
                                 <p class="text-sm font-bold text-gray-800">Dijamin</p>
                             </div>
                         </div>
@@ -123,12 +123,53 @@
         </div>
     </div>
 
+    {{-- Galeri Risol --}}
+    <div class="container mx-auto px-4 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-sm font-semibold text-primary-600 uppercase tracking-wider">Galeri</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-3">Lihat Kesegaran Risol Kami</h2>
+            <p class="text-gray-600">Kulit renyah, isian melimpah — difoto langsung dari dapur Risol Mayo Premium.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div class="col-span-2 row-span-2 relative group rounded-2xl overflow-hidden shadow-lg">
+                <img src="{{ asset('images/risol-hero.png') }}" alt="Risol Mayo Premium" class="w-full h-full min-h-[280px] object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/70 to-transparent flex items-end p-5">
+                    <span class="text-white font-bold text-lg">Risol Mayo Original</span>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden shadow-md aspect-square">
+                <img src="{{ asset('images/risol-plate.png') }}" alt="Risol isi mayo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent flex items-end p-3">
+                    <span class="text-white text-sm font-semibold">Isi Melimpah</span>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden shadow-md aspect-square">
+                <img src="{{ asset('images/risol-spicy.png') }}" alt="Risol Mayo Pedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent flex items-end p-3">
+                    <span class="text-white text-sm font-semibold">Varian Pedas</span>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden shadow-md aspect-square">
+                <img src="{{ asset('images/risol-mentai.png') }}" alt="Risol Mentai" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent flex items-end p-3">
+                    <span class="text-white text-sm font-semibold">Risol Mentai</span>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden shadow-md aspect-square">
+                <img src="{{ asset('images/risol-plate.png') }}" alt="Risol siap santap" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent flex items-end p-3">
+                    <span class="text-white text-sm font-semibold">Siap Diantar</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Featured Events -->
     <div class="container mx-auto px-4 py-16">
         <div class="flex justify-between items-center mb-10">
             <div>
                 <span class="text-sm font-semibold text-primary-600 uppercase tracking-wider">Discover</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-1">Konser Unggulan</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-1">Menu Risol Unggulan</h2>
             </div>
             <a href="{{ route('events') }}" class="group flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium transition-all">
                 Lihat Semua
@@ -149,7 +190,7 @@
                         @elseif(strtotime($event->date) - strtotime(now()) < 60*60*24*7)
                             <span class="px-3 py-1 bg-accent-600/70 backdrop-blur-sm text-white text-xs font-bold rounded-full">Coming Soon</span>
                         @else
-                            <span class="px-3 py-1 bg-primary-600/70 backdrop-blur-sm text-white text-xs font-bold rounded-full">Available</span>
+                            <span class="px-3 py-1 bg-primary-600/70 backdrop-blur-sm text-white text-xs font-bold rounded-full">Tersedia</span>
                         @endif
                     </div>
                     
@@ -164,9 +205,17 @@
                     <div class="relative overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/40 to-transparent z-10"></div>
                     <a href="{{ route('events.show', $event->slug) }}">
-                        <img src="{{ $event->poster_path ? asset($event->poster_path) : asset('images/default-event.jpg') }}" 
+                        @php
+                            $menuImg = match(true) {
+                                str_contains(strtolower($event->title ?? ''), 'pedas') || str_contains(strtolower($event->category ?? ''), 'spicy') => asset('images/risol-spicy.png'),
+                                str_contains(strtolower($event->title ?? ''), 'mentai') || str_contains(strtolower($event->category ?? ''), 'mentai') => asset('images/risol-mentai.png'),
+                                str_contains(strtolower($event->category ?? ''), 'rumput') || str_contains(strtolower($event->category ?? ''), 'laut') => asset('images/risol-plate.png'),
+                                default => ($event->poster_path && file_exists(public_path($event->poster_path))) ? asset($event->poster_path) : asset('images/risol-hero.png'),
+                            };
+                        @endphp
+                        <img src="{{ $menuImg }}"
                                 alt="{{ $event->title }}" class="w-full h-56 object-cover transform transition-transform duration-500 group-hover:scale-110"
-                                onerror="this.onerror=null; this.src='{{ asset('images/default-event.jpg') }}'; console.log('Image failed to load, using default')">
+                                onerror="this.onerror=null; this.src='{{ asset('images/risol-hero.png') }}';">
                         </a>
                         <div class="absolute bottom-4 left-4 right-4 z-10">
                             <div class="flex justify-between items-center">
@@ -215,10 +264,10 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Belum ada konser unggulan</h3>
-                        <p class="text-gray-500 mb-6">Kembali lagi nanti untuk melihat konser unggulan terbaru.</p>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Belum ada menu unggulan</h3>
+                        <p class="text-gray-500 mb-6">Kembali lagi nanti untuk melihat menu risol terbaru.</p>
                         <a href="{{ route('events') }}" class="inline-flex items-center px-5 py-2.5 bg-gradient-primary text-white font-medium rounded-full transition-all hover:shadow-lg">
-                            Lihat Semua Konser
+                            Lihat Semua Menu
                         </a>
                     </div>
                 </div>
@@ -237,31 +286,34 @@
         <div class="container mx-auto px-4 relative z-10">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-sm font-semibold text-primary-600 uppercase tracking-wider">Explore</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">Temukan Kategori Favorit Anda</h2>
-                <p class="text-gray-600">Jelajahi berbagai kategori konser mulai dari musik pop, koplo, indie, hingga festival musik klasik.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">Pilih Varian Rasa Favorit Anda</h2>
+                <p class="text-gray-600">Jelajahi varian favorit kami — Risol Mayo, Spicy, Mentai, dan Risol Rumput Laut.</p>
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
                 @if(isset($categories) && count($categories) > 0)
                     @foreach($categories as $category)
-                    <a href="{{ route('categories.show', $category->slug) }}" class="bg-white rounded-2xl p-6 shadow-md text-center hover:shadow-xl transition duration-300 group relative overflow-hidden hover:-translate-y-2">
-                        <!-- Decorative background elements -->
-                        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-primary-100 to-accent-50 rounded-full -mr-12 -mt-12 opacity-0 group-hover:opacity-70 transition-opacity duration-500"></div>
-                        
-                        <div class="relative z-10">
-                            <div class="w-20 h-20 bg-gradient-to-r from-primary-50 to-accent-50 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gradient-primary group-hover:shadow-lg transition-all duration-300 transform group-hover:rotate-6">
-                                <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
-                                    <i class="text-primary-600 text-xl group-hover:text-accent-600 transition-colors"></i>
-                                </div>
-                            </div>
+                    @php
+                        $catImg = match(true) {
+                            str_contains(strtolower($category->name), 'spicy') || str_contains(strtolower($category->name), 'pedas') => asset('images/risol-spicy.png'),
+                            str_contains(strtolower($category->name), 'mentai') => asset('images/risol-mentai.png'),
+                            str_contains(strtolower($category->name), 'rumput') || str_contains(strtolower($category->name), 'laut') => asset('images/risol-plate.png'),
+                            default => asset('images/risol-hero.png'),
+                        };
+                    @endphp
+                    <a href="{{ route('categories.show', $category->slug) }}" class="bg-white rounded-2xl overflow-hidden shadow-md text-center hover:shadow-xl transition duration-300 group relative hover:-translate-y-2">
+                        <div class="h-36 overflow-hidden">
+                            <img src="{{ $catImg }}" alt="{{ $category->name }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                        </div>
+                        <div class="relative z-10 p-6 pt-4">
                             <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-primary-600 transition">{{ $category->name }}</h3>
                             <div class="flex items-center justify-center">
-                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700 font-medium">{{ $category->event_count }} Konser</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700 font-medium">{{ $category->event_count }} Menu</span>
                             </div>
                             
                             <div class="mt-6 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0">
                                 <span class="inline-flex items-center text-primary-600 text-sm font-medium">
-                                    Lihat Konser
+                                    Lihat Menu
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                                     </svg>
@@ -278,10 +330,10 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
                             </div>
-                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Belum ada kategori</h3>
-                            <p class="text-gray-500 mb-6">Kategori konser akan segera tersedia.</p>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Belum ada varian rasa</h3>
+                            <p class="text-gray-500 mb-6">Varian rasa akan segera tersedia.</p>
                             <a href="{{ route('events') }}" class="inline-flex items-center px-5 py-2.5 bg-gradient-primary text-white font-medium rounded-full transition-all hover:shadow-lg">
-                                Lihat Semua Konser
+                                Lihat Semua Menu
                             </a>
                         </div>
                     </div>
@@ -294,8 +346,8 @@
     <div class="container mx-auto px-4 py-20">
         <div class="text-center max-w-2xl mx-auto mb-16">
             <span class="text-sm font-semibold text-primary-600 uppercase tracking-wider">Simple Process</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">Cara Pembelian Tiket</h2>
-            <p class="text-gray-600">Proses pembelian tiket yang mudah dan aman untuk konser favorit Anda.</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">Cara Pemesanan</h2>
+            <p class="text-gray-600">Proses pemesanan risol yang mudah dan aman — tinggal pilih, bayar, nikmati!</p>
         </div>
         
         <div class="relative">
@@ -304,23 +356,20 @@
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 relative z-10">
                 <!-- Step 1 -->
-                <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative group">
-                    <!-- Top decorative element -->
-                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">1</div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative group">
+                    <div class="h-32 overflow-hidden">
+                        <img src="{{ asset('images/risol-plate.png') }}" alt="Pilih menu risol" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform z-10">1</div>
                     
-                    <div class="text-center mb-6">
-                        <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-200 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-primary-600 transition-colors">Pilih Konser</h3>
-                        <p class="text-gray-600">Temukan konser favorit Anda dari berbagai kategori dan lokasi di Indonesia</p>
+                    <div class="text-center mb-6 px-8 pt-10">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-primary-600 transition-colors">Pilih Menu</h3>
+                        <p class="text-gray-600">Temukan menu risol favorit Anda dari berbagai varian rasa dan lokasi jualan</p>
                     </div>
                     
-                    <div class="border-t border-gray-100 pt-4 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div class="border-t border-gray-100 pt-4 pb-6 text-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <a href="{{ route('events') }}" class="inline-flex items-center text-primary-600 text-sm font-medium">
-                            Lihat Konser
+                            Lihat Menu
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                             </svg>
@@ -329,21 +378,18 @@
                 </div>
                 
                 <!-- Step 2 -->
-                <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative group">
-                    <!-- Top decorative element -->
-                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">2</div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative group">
+                    <div class="h-32 overflow-hidden">
+                        <img src="{{ asset('images/risol-spicy.png') }}" alt="Pilih jumlah risol" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform z-10">2</div>
                     
-                    <div class="text-center mb-6">
-                        <div class="w-20 h-20 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent-200 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
-                            </svg>
-                        </div>
-                        <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-accent-600 transition-colors">Pilih Tiket</h3>
-                        <p class="text-gray-600">Pilih jenis tiket yang sesuai dengan kelas dan budget Anda, tersedia berbagai pilihan</p>
-            </div>
-            
-                    <div class="border-t border-gray-100 pt-4 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div class="text-center mb-6 px-8 pt-10">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-accent-600 transition-colors">Pilih Jumlah</h3>
+                        <p class="text-gray-600">Tentukan jumlah risol dan varian rasa sesuai selera Anda — tersedia paket hemat & premium</p>
+                    </div>
+                    
+                    <div class="border-t border-gray-100 pt-4 pb-6 text-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <span class="inline-flex items-center text-accent-600 text-sm font-medium">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
@@ -354,27 +400,19 @@
                 </div>
                 
                 <!-- Step 3 -->
-                <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative group">
-                    <!-- Top decorative element -->
-                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">3</div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative group">
+                    <div class="h-32 overflow-hidden">
+                        <img src="{{ asset('images/risol-mentai.png') }}" alt="Pesanan diantar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-primary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform z-10">3</div>
                     
-                    <div class="text-center mb-6">
-                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                            </svg>
-                        </div>
-                        <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-blue-600 transition-colors">Pembayaran</h3>
-                        <p class="text-gray-600">Lakukan pembayaran dengan berbagai metode yang aman, mudah dan terpercaya</p>
-            </div>
-            
-                    <div class="border-t border-gray-100 pt-4 mt-auto">
-                        <div class="flex justify-center gap-2 items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" class="h-6 object-contain">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/1920px-Mastercard_2019_logo.svg.png" alt="Mastercard" class="h-6 object-contain">
-                            <img src="https://assets.gopay.co.id/logo/gopay_logo_external.png" alt="GoPay" class="h-6 object-contain">
-                            <img src="https://www.ovo.id/assets/images/logo-ovo-1.svg" alt="OVO" class="h-6 object-contain">
-                        </div>
+                    <div class="text-center mb-6 px-8 pt-10">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 group-hover:text-blue-600 transition-colors">Antar ke Rumah</h3>
+                        <p class="text-gray-600">Isi alamat pengiriman, konfirmasi via WhatsApp, risol hangat sampai di depan pintu Anda</p>
+                    </div>
+                    
+                    <div class="border-t border-gray-100 pt-4 pb-6 px-8 text-center">
+                        <span class="text-sm text-green-600 font-medium">✓ COD & konfirmasi WA</span>
                     </div>
                 </div>
             </div>
@@ -403,7 +441,7 @@
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-sm font-semibold text-primary-600 uppercase tracking-wider">Testimonials</span>
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">Apa Kata Mereka</h2>
-                <p class="text-gray-600">Pengalaman pelanggan yang menggunakan platform KonserKUY untuk pembelian tiket konser.</p>
+                <p class="text-gray-600">Pengalaman pelanggan yang memesan risol mayo di Risol Mayo Premium.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -452,11 +490,11 @@
                                 <p class="text-gray-500 text-sm">Jakarta</p>
                             </div>
                         </div>
-                        <p class="text-gray-700 mb-6">"Proses pembelian tiket sangat mudah dan cepat. Saya bisa mendapatkan tiket konser idol group favorit saya tanpa perlu antre! Harga yang ditawarkan juga sangat kompetitif."</p>
+                        <p class="text-gray-700 mb-6">"Pesan risol mayo premium di sini selalu puas! Kulitnya renyah, isian mayo-nya melimpah. Antarannya cepat dan masih hangat sampai rumah."</p>
                         <div class="flex items-center gap-2 text-sm text-primary-600 font-medium">
-                            <span class="px-3 py-1 bg-primary-50 rounded-full">Coldplay Concert</span>
+                            <span class="px-3 py-1 bg-primary-50 rounded-full">Risol Mayo Original</span>
                             <span>•</span>
-                            <span>Sept 2023</span>
+                            <span>Pelanggan Setia</span>
                         </div>
                     </div>
                 </div>
@@ -503,11 +541,11 @@
                                 <p class="text-gray-500 text-sm">Bandung</p>
                             </div>
                         </div>
-                        <p class="text-gray-700 mb-6">"KonserKUY selalu jadi pilihan utama saya untuk beli tiket konser. Harga bersaing dan yang pasti tiket dijamin asli. Saya juga suka dengan fitur reminder konser yang akan datang."</p>
+                        <p class="text-gray-700 mb-6">"Risol Mayo Premium jadi andalan camilan keluarga. Varian pedasnya nagih, harganya worth it. Pesan lewat web praktis banget!"</p>
                         <div class="flex items-center gap-2 text-sm text-primary-600 font-medium">
-                            <span class="px-3 py-1 bg-primary-50 rounded-full">Festival Koplo</span>
+                            <span class="px-3 py-1 bg-primary-50 rounded-full">Risol Mayo Pedas</span>
                             <span>•</span>
-                            <span>Aug 2023</span>
+                            <span>Pelanggan Puas</span>
                         </div>
                     </div>
                 </div>
@@ -551,11 +589,11 @@
                                 <p class="text-gray-500 text-sm">Surabaya</p>
                             </div>
                         </div>
-                        <p class="text-gray-700 mb-6">"Sebagai event organizer, KonserKUY sangat membantu dalam mengelola penjualan tiket konser saya. Dashboard analitik yang disediakan sangat berguna untuk melihat performa penjualan. Sangat direkomendasikan!"</p>
+                        <p class="text-gray-700 mb-6">"Saya pesan untuk acara kantor, 100 pcs risol mayo premium. Semua karyawan suka, presentasinya rapi dan rasanya konsisten. Pasti order lagi!"</p>
                         <div class="flex items-center gap-2 text-sm text-primary-600 font-medium">
-                            <span class="px-3 py-1 bg-primary-50 rounded-full">Event Organizer</span>
+                            <span class="px-3 py-1 bg-primary-50 rounded-full">Pesanan Borongan</span>
                             <span>•</span>
-                            <span>Oct 2023</span>
+                            <span>Pelanggan Korporat</span>
                         </div>
                     </div>
                 </div>
@@ -583,8 +621,8 @@
             </div>
             
             <div class="relative z-10 max-w-4xl mx-auto text-center">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Jangan Ketinggalan Konser Terbaru</h2>
-                <p class="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto">Dapatkan informasi konser terbaru dan promo menarik langsung ke email Anda</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Jangan Ketinggalan Promo Risol Terbaru</h2>
+                <p class="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto">Dapatkan info menu baru dan promo menarik langsung ke email Anda</p>
                 
                 <form class="flex flex-col sm:flex-row max-w-lg mx-auto gap-4 mb-6 relative">
                     <input 

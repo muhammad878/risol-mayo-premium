@@ -12,8 +12,8 @@
     <div class="max-w-7xl mx-auto">
         <div class="mb-6 flex justify-between items-center">
             <div>
-                <h1 class="text-2xl font-semibold text-gray-900">Manajemen Penjualan Tiket</h1>
-                <p class="mt-1 text-sm text-gray-500">Lihat dan kelola semua penjualan tiket Anda</p>
+                <h1 class="text-2xl font-semibold text-gray-900">Manajemen Pesanan</h1>
+                <p class="mt-1 text-sm text-gray-500">Lihat dan kelola semua pesanan risol Anda</p>
             </div>
             <a href="{{ route('organizer.orders.export') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg class="-ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -59,7 +59,7 @@
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pembeli</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Event</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Menu</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Metode</th>
@@ -79,7 +79,7 @@
                                             @if($order->event)
                                                 {{ Str::limit($order->event->name, 25) }}
                                             @else
-                                                Multiple Events
+                                                Beberapa Menu
                                             @endif
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Rp{{ number_format($order->total_amount, 0, ',', '.') }}</td>
@@ -115,7 +115,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                         <h3 class="mt-2 text-sm font-medium text-gray-900">Belum ada order</h3>
-                        <p class="mt-1 text-sm text-gray-500">Ketika pengguna membeli tiket, order akan muncul di sini.</p>
+                        <p class="mt-1 text-sm text-gray-500">Ketika pelanggan memesan risol, pesanan akan muncul di sini.</p>
                     </div>
                 @endif
             </div>
@@ -172,7 +172,12 @@
             `;
             
             // Fetch order details
-            fetch(`/organizer/orders/${orderId}/detail`)
+            fetch(`/organizer/orders/${orderId}/detail`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
                 .then(response => response.json())
                 .then(data => {
                     let ticketsHtml = '';
@@ -202,7 +207,7 @@
                         <div class="space-y-4">
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <h4 class="text-sm font-medium text-gray-500">Event</h4>
+                                    <h4 class="text-sm font-medium text-gray-500">Menu</h4>
                                     <p class="text-sm font-medium">${data.event.name}</p>
                                 </div>
                                 <div>
@@ -220,19 +225,21 @@
                             </div>
                             
                             <div class="border-t border-gray-200 pt-4">
-                                <h4 class="text-sm font-medium text-gray-500 mb-2">Informasi Pembeli</h4>
-                                <p class="text-sm font-medium">${data.buyer.name}</p>
-                                <p class="text-sm text-gray-500">${data.buyer.email}</p>
-                                <p class="text-sm text-gray-500">${data.buyer.phone || 'No Phone'}</p>
+                                <h4 class="text-sm font-medium text-gray-500 mb-2">Data Pengiriman</h4>
+                                <p class="text-sm font-medium">${data.buyer.name || '-'}</p>
+                                <p class="text-sm text-gray-500">WA: ${data.buyer.phone || '-'}</p>
+                                <p class="text-sm text-gray-700 mt-2 whitespace-pre-line">${data.buyer.address || '-'}</p>
+                                ${data.buyer.address_notes ? `<p class="text-sm text-gray-500 mt-1"><span class="font-medium">Catatan:</span> ${data.buyer.address_notes}</p>` : ''}
+                                ${data.buyer.maps_link ? `<p class="text-sm mt-2"><a href="${data.buyer.maps_link}" target="_blank" class="text-indigo-600 hover:underline">Buka di Google Maps</a></p>` : ''}
                             </div>
                             
                             <div class="border-t border-gray-200 pt-4">
-                                <h4 class="text-sm font-medium text-gray-500 mb-2">Detail Tiket</h4>
+                                <h4 class="text-sm font-medium text-gray-500 mb-2">Detail Pesanan</h4>
                                 <div class="overflow-x-auto">
                                     <table class="min-w-full divide-y divide-gray-200">
                                         <thead>
                                             <tr>
-                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Tiket</th>
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Item</th>
                                                 <th class="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase">Tipe</th>
                                                 <th class="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase">Jumlah</th>
                                                 <th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">Harga</th>
@@ -253,17 +260,9 @@
                             </div>
                             
                             <div class="border-t border-gray-200 pt-4">
-                                <h4 class="text-sm font-medium text-gray-500 mb-2">Informasi Pembayaran</h4>
-                                <div class="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <p class="text-sm font-medium text-gray-500">Metode Pembayaran</p>
-                                        <p class="text-sm">${data.order.payment_method || 'N/A'}</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium text-gray-500">Status</p>
-                                        <p class="text-sm">${paymentStatus}</p>
-                                    </div>
-                                </div>
+                                <h4 class="text-sm font-medium text-gray-500 mb-2">Status Pesanan</h4>
+                                <p class="text-sm">Status bayar: ${paymentStatus}</p>
+                                <p class="text-sm text-gray-500">${data.order.payment_method === 'cod' ? 'Bayar saat terima (COD)' : (data.order.payment_method || 'Menunggu konfirmasi')}</p>
                             </div>
                         </div>
                     `;

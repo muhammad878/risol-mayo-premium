@@ -24,9 +24,14 @@ class FrontendController extends Controller
      */
     public function index()
     {
-        // Get featured events (active events)
+        // Menu risol unggulan (varian Risol Mayo Premium)
+        $risolCategoryIds = Category::whereIn('slug', [
+            'risol-mayo', 'risol-spicy', 'mentai', 'risol-rumput-laut',
+        ])->pluck('id');
+
         $featuredEvents = Event::where('status', 'active')
-            ->orderBy('date', 'asc')
+            ->when($risolCategoryIds->isNotEmpty(), fn ($q) => $q->whereIn('category_id', $risolCategoryIds))
+            ->orderBy('updated_at', 'desc')
             ->take(8)
             ->get();
             
@@ -191,7 +196,9 @@ class FrontendController extends Controller
                 ];
             });
 
-        return view('frontend.pages.categories', compact('categories'));
+        $activeMenuCount = Event::where('status', 'active')->count();
+
+        return view('frontend.pages.categories', compact('categories', 'activeMenuCount'));
     }
     
     /**
@@ -400,14 +407,10 @@ class FrontendController extends Controller
     private function getCategoryIcon($name)
     {
         $categoryIcons = [
-            'K-Pop' => 'lightning',
-            'Pop' => 'plus', 
-            'Rock' => 'refresh',
-            'Jazz' => 'refresh',
-            'Electronic' => 'plus',
-            'Indie' => 'music',
-            'Classical' => 'info',
-            'Festival' => 'microphone'
+            'Risol Mayo' => 'plus',
+            'Risol Spicy' => 'lightning',
+            'Mentai' => 'star',
+            'Risol Rumput Laut' => 'music',
         ];
         
         $defaultIcons = [
@@ -552,8 +555,8 @@ class FrontendController extends Controller
             session()->put('checkout_events', $events);
             
             // Hitung pajak dan service fee
-            $tax = round($subtotal * 0.11); // PPN 11%
-            $serviceFee = 50000; // Fixed service fee
+            $tax = 0; // Tanpa pajak
+            $serviceFee = 5000; // Fixed service fee
             $total = $subtotal + $tax + $serviceFee;
             
             // Return view dengan data yang diperlukan
@@ -589,63 +592,10 @@ class FrontendController extends Controller
      */
     public function checkoutSuccess()
     {
-        // INISIALISASI DATA
-        $defaultEvent = null;
-        $eventId = session('checkout_event_id');
-        $events = session('checkout_events', []);
-        $orderItems = session('checkout_items', []);
-        $showDebug = true; // Aktifkan debugging
-        
-        // DEBUGGING - SIMPAN SEMUA ISI SESSION KE DALAM VARIABEL
-        $allSessionData = [
-            'checkout_order_id' => session('checkout_order_id'),
-            'checkout_order_number' => session('checkout_order_number'),
-            'checkout_event_id' => session('checkout_event_id'),
-            'checkout_items' => session('checkout_items'),
-            'checkout_events' => session('checkout_events'),
-            'checkout_subtotal' => session('checkout_subtotal'),
-            'checkout_tax' => session('checkout_tax'),
-            'checkout_service_fee' => session('checkout_service_fee'),
-            'checkout_total' => session('checkout_total'),
-            'checkout_date' => session('checkout_date'),
-            'checkout_payment_status' => session('checkout_payment_status')
-        ];
-        
-        // BUAT EVENT DUMMY YANG PASTI ADA
-        $dummyEvent = (object) [
-            'id' => 1,
-            'title' => 'Konser KUY Festival',
-            'date' => now(),
-            'location' => 'Jakarta Convention Center',
-            'poster_path' => null
-        ];
-        
-        // DAPATKAN EVENT DARI SESSION JIKA ADA
-        if (!empty($orderItems)) {
-            foreach ($orderItems as $item) {
-                if (isset($item['event']) && is_object($item['event'])) {
-                    $defaultEvent = $item['event'];
-                    break;
-                }
-            }
+        if (!session('checkout_order_number') && !session('checkout_items')) {
+            return redirect()->route('events')->with('info', 'Belum ada pesanan untuk ditampilkan.');
         }
-        
-        // JIKA MASIH TIDAK ADA, GUNAKAN DUMMY
-        if (!$defaultEvent) {
-            $defaultEvent = $dummyEvent;
-        }
-        
-        // PASTIKAN SESSION UNTUK TEMPLATES LENGKAP
-        if (empty($events)) {
-            $events = [$defaultEvent->id => $defaultEvent];
-        }
-        
-        return view('frontend.pages.checkout-success', [
-            'event' => $defaultEvent,
-            'events' => $events,
-            'showDebug' => $showDebug,
-            'allSessionData' => $allSessionData,
-            'dummyEvent' => $dummyEvent
-        ]);
+
+        return view('frontend.pages.checkout-success');
     }
 } 

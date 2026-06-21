@@ -1,7 +1,7 @@
 @extends('layouts.organizer')
 
 @section('header')
-    Edit Event
+    Edit Menu
 @endsection
 
 @section('content')
@@ -28,9 +28,9 @@
                 @csrf
                 @method('PUT')
                 
-                <!-- Nama Event -->
+                <!-- Nama Menu -->
                 <div class="mb-6">
-                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama Event <span class="text-red-500">*</span></label>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama Menu <span class="text-red-500">*</span></label>
                     <input type="text" name="name" id="name" value="{{ old('name', $event->title) }}" required 
                         class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     @error('name')
@@ -38,9 +38,9 @@
                     @enderror
                 </div>
                 
-                <!-- Lokasi Event -->
+                <!-- Lokasi Produksi -->
                 <div class="mb-6">
-                    <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Lokasi <span class="text-red-500">*</span></label>
+                    <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Lokasi Produksi <span class="text-red-500">*</span></label>
                     <input type="text" name="location" id="location" value="{{ old('location', $event->location) }}" required 
                         class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     @error('location')
@@ -67,27 +67,25 @@
                     @enderror
                 </div>
                 
-                <!-- Kategori Event -->
+                <!-- Varian Rasa -->
                 <div class="mb-6">
-                    <label for="category" class="block text-sm font-medium text-gray-700 mb-1">Kategori <span class="text-red-500">*</span></label>
+                    <label for="category" class="block text-sm font-medium text-gray-700 mb-1">Varian Rasa <span class="text-red-500">*</span></label>
                     <select name="category" id="category" required 
                         class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                        <option value="">Pilih Kategori</option>
-                        <option value="K-Pop" {{ old('category', $event->category) == 'K-Pop' ? 'selected' : '' }}>K-Pop</option>
-                        <option value="Pop" {{ old('category', $event->category) == 'Pop' ? 'selected' : '' }}>Pop</option>
-                        <option value="Koplo" {{ old('category', $event->category) == 'Koplo' ? 'selected' : '' }}>Koplo</option>
-                        <option value="Indie" {{ old('category', $event->category) == 'Indie' ? 'selected' : '' }}>Indie</option>
-                        <option value="Classical" {{ old('category', $event->category) == 'Classical' ? 'selected' : '' }}>Classical</option>
-                        <option value="Festival" {{ old('category', $event->category) == 'Festival' ? 'selected' : '' }}>Festival</option>
+                        <option value="">Pilih Varian Rasa</option>
+                        <option value="Risol Mayo" {{ old('category', $event->category) == 'Risol Mayo' ? 'selected' : '' }}>Risol Mayo</option>
+                        <option value="Risol Spicy" {{ old('category', $event->category) == 'Risol Spicy' ? 'selected' : '' }}>Risol Spicy</option>
+                        <option value="Mentai" {{ old('category', $event->category) == 'Mentai' ? 'selected' : '' }}>Mentai</option>
+                        <option value="Risol Rumput Laut" {{ old('category', $event->category) == 'Risol Rumput Laut' ? 'selected' : '' }}>Risol Rumput Laut</option>
                     </select>
                     @error('category')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
                 
-                <!-- Tanggal & Waktu Event -->
+                <!-- Tanggal & Waktu Tersedia -->
                 <div class="mb-6">
-                    <label for="event_date" class="block text-sm font-medium text-gray-700 mb-1">Tanggal & Waktu <span class="text-red-500">*</span></label>
+                    <label for="event_date" class="block text-sm font-medium text-gray-700 mb-1">Tanggal & Waktu Tersedia <span class="text-red-500">*</span></label>
                     <input type="datetime-local" name="event_date" id="event_date" 
                         value="{{ old('event_date', $event->event_date ? $event->event_date->format('Y-m-d\TH:i') : '') }}" required 
                         class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
@@ -96,11 +94,11 @@
                     @enderror
                 </div>
                 
-                <!-- Grid untuk harga dan jumlah tiket -->
+                <!-- Grid harga dan stok -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <!-- Harga Tiket -->
+                    <!-- Harga per Paket -->
                     <div>
-                        <label for="ticket_price" class="block text-sm font-medium text-gray-700 mb-1">Harga Tiket (Rp) <span class="text-red-500">*</span></label>
+                        <label for="ticket_price" class="block text-sm font-medium text-gray-700 mb-1">Harga per Paket (Rp) <span class="text-red-500">*</span></label>
                         <div class="mt-1 relative rounded-md shadow-sm">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <span class="text-gray-500 sm:text-sm">Rp</span>
@@ -113,9 +111,9 @@
                         @enderror
                     </div>
                     
-                    <!-- Jumlah Tiket -->
+                    <!-- Stok Tersedia -->
                     <div>
-                        <label for="ticket_quantity" class="block text-sm font-medium text-gray-700 mb-1">Jumlah Tiket <span class="text-red-500">*</span></label>
+                        <label for="ticket_quantity" class="block text-sm font-medium text-gray-700 mb-1">Stok Tersedia <span class="text-red-500">*</span></label>
                         <input type="number" name="ticket_quantity" id="ticket_quantity" value="{{ old('ticket_quantity', $event->ticket_quantity) }}" min="1" required
                             class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                         @error('ticket_quantity')
@@ -124,7 +122,7 @@
                     </div>
                 </div>
                 
-                <!-- Deskripsi Event -->
+                <!-- Deskripsi Menu -->
                 <div class="mb-6">
                     <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi <span class="text-red-500">*</span></label>
                     <textarea name="description" id="description" rows="5" required
@@ -134,16 +132,16 @@
                     @enderror
                 </div>
                 
-                <!-- Gambar Event -->
+                <!-- Gambar Menu -->
                 <div class="mb-4">
-                    <label for="image" class="block text-sm font-medium text-gray-700 mb-1">Poster Event</label>
+                    <label for="image" class="block text-sm font-medium text-gray-700 mb-1">Foto Menu</label>
                     <div class="mt-1 flex items-center">
                         @if($event->poster_path)
                         <div class="w-full mb-2">
                             <div class="relative h-64 w-full overflow-hidden rounded-lg">
                                 <img src="{{ asset($event->poster_path) }}" alt="{{ $event->title }}" class="h-full w-full object-cover">
                                 <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                    <span class="text-white text-sm">Poster event saat ini</span>
+                                    <span class="text-white text-sm">Foto menu saat ini</span>
                                 </div>
                             </div>
                         </div>
@@ -151,22 +149,22 @@
                         <input type="file" name="image" id="image" class="mt-1 block w-full" accept="image/*"
                             class="focus:ring-primary-500 focus:border-primary-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                     </div>
-                    <p class="text-xs text-gray-500 mt-1">Upload poster event baru dengan format gambar (JPG, PNG, GIF). Maks 2MB. Kosongkan jika tidak ingin mengubah poster.</p>
+                    <p class="text-xs text-gray-500 mt-1">Upload foto menu baru (JPG, PNG, GIF). Maks 2MB. Kosongkan jika tidak ingin mengubah foto.</p>
                     @error('image')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                     @enderror
                 </div>
                 
-                <!-- Gambar Venue/Lokasi -->
+                <!-- Foto Lokasi Produksi -->
                 <div class="mb-6">
-                    <label for="venue_image" class="block text-sm font-medium text-gray-700 mb-1">Foto Venue/Lokasi <small class="text-gray-500">(opsional)</small></label>
+                    <label for="venue_image" class="block text-sm font-medium text-gray-700 mb-1">Foto Lokasi Produksi <small class="text-gray-500">(opsional)</small></label>
                     <div class="mt-1 flex items-center">
                         @if($event->venue_image_path)
                         <div class="w-full mb-2">
                             <div class="relative h-64 w-full overflow-hidden rounded-lg">
                                 <img src="{{ asset($event->venue_image_path) }}" alt="Venue {{ $event->title }}" class="h-full w-full object-cover">
                                 <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                    <span class="text-white text-sm">Foto venue saat ini</span>
+                                    <span class="text-white text-sm">Foto lokasi saat ini</span>
                                 </div>
                             </div>
                         </div>
@@ -174,7 +172,7 @@
                         <input type="file" name="venue_image" id="venue_image" class="mt-1 block w-full" accept="image/*"
                             class="focus:ring-primary-500 focus:border-primary-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                     </div>
-                    <p class="text-xs text-gray-500 mt-1">Upload foto venue/lokasi baru dengan format gambar (JPG, PNG, GIF). Maks 2MB. Kosongkan jika tidak ingin mengubah foto venue.</p>
+                    <p class="text-xs text-gray-500 mt-1">Upload foto lokasi produksi baru (JPG, PNG, GIF). Maks 2MB. Kosongkan jika tidak ingin mengubah foto.</p>
                     @error('venue_image')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -189,13 +187,13 @@
                             Batal
                         </a>
                         <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            Perbarui Event
+                            Perbarui Menu
                         </button>
                     </div>
                 </div>
                 
                 <div class="mt-4 text-sm text-gray-600">
-                    <p>Catatan: Perubahan pada event mungkin perlu direview ulang oleh admin jika diperlukan.</p>
+                    <p>Catatan: Perubahan menu mungkin perlu direview ulang oleh admin jika diperlukan.</p>
                 </div>
             </form>
         </div>

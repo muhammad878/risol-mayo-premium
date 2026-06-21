@@ -56,7 +56,7 @@
                     <!-- Event Details Column -->
                     <div class="lg:col-span-2">
                         <div class="mb-8">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Deskripsi Event</h2>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Deskripsi Menu</h2>
                             <div class="prose max-w-none text-gray-700">
                                 {{ $event->description }}
                             </div>
@@ -93,7 +93,7 @@
                         
                         <!-- Organizer Info -->
                         <div class="mb-8">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Penyelenggara</h2>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Penjual</h2>
                             <div class="flex items-center">
                                 <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4">
                                     <span class="text-gray-700 font-bold">
@@ -114,11 +114,11 @@
                                             if ($user) {
                                                 echo $user->name;
                                             } else {
-                                                echo 'Admin KonserKUY';
+                                                echo 'Risol Mayo Premium';
                                             }
                                         @endphp
                                     </h3>
-                                    <p class="text-gray-600 text-sm">Penyelenggara</p>
+                                    <p class="text-gray-600 text-sm">Penjual Risol</p>
                                 </div>
                             </div>
                         </div>
@@ -127,7 +127,7 @@
                     <!-- Ticket Column -->
                     <div>
                         <div class="bg-gray-50 rounded-lg p-6 border border-gray-200 sticky top-8">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Tiket</h2>
+                            <h2 class="text-xl font-bold text-gray-800 mb-4">Pesan</h2>
                             
                             @if(isset($event->tickets) && count($event->tickets) > 0)
                                 <div class="space-y-4 mb-6">
@@ -139,7 +139,7 @@
                                             </div>
                                             <div class="flex justify-between items-center">
                                                 <span class="text-sm text-gray-500">
-                                                    {{ $ticket->quota - $ticket->sold }} tersisa dari {{ $ticket->quota }}
+                                                    Stok: {{ $ticket->quota - $ticket->sold }} porsi tersedia
                                                 </span>
                                                 @if($ticket->isAvailable)
                                                     <div class="flex items-center">
@@ -247,7 +247,7 @@
                                         console.log('Total ticket quantity: ' + totalQuantity);
                                         
                                         if (totalQuantity === 0) {
-                                            alert('Pilih minimal 1 tiket untuk melanjutkan');
+                                            alert('Pilih minimal 1 paket untuk melanjutkan');
                                             return;
                                         }
                                         

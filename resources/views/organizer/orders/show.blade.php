@@ -27,7 +27,7 @@
                                 <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $order->order_number }}</dd>
                             </div>
                             <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                                <dt class="text-sm font-medium text-gray-500">Event</dt>
+                                <dt class="text-sm font-medium text-gray-500">Menu</dt>
                                 <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $order->event->title }}</dd>
                             </div>
                             <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
@@ -72,22 +72,40 @@
                     </div>
                 </div>
 
-                <!-- Buyer Information Card -->
+                <!-- Data Pengiriman -->
                 <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
                     <div class="px-4 py-5 sm:px-6">
-                        <h3 class="text-lg leading-6 font-medium text-gray-900">Buyer Information</h3>
-                        <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal details of the buyer.</p>
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Data Pengiriman</h3>
+                        <p class="mt-1 max-w-2xl text-sm text-gray-500">Alamat dan kontak pemesan risol.</p>
                     </div>
                     <div class="border-t border-gray-200">
                         <dl>
                             <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                                <dt class="text-sm font-medium text-gray-500">Full name</dt>
-                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $order->user->name }}</dd>
+                                <dt class="text-sm font-medium text-gray-500">Nama</dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $delivery['buyer_name'] ?? ($order->user->name ?? '-') }}</dd>
                             </div>
                             <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                                <dt class="text-sm font-medium text-gray-500">Email address</dt>
-                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $order->user->email }}</dd>
+                                <dt class="text-sm font-medium text-gray-500">WhatsApp</dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $delivery['buyer_phone'] ?? '-' }}</dd>
                             </div>
+                            <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">Alamat</dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 whitespace-pre-line">{{ $delivery['delivery_address'] ?? '-' }}</dd>
+                            </div>
+                            @if(!empty($delivery['address_notes']))
+                            <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">Catatan Alamat</dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $delivery['address_notes'] }}</dd>
+                            </div>
+                            @endif
+                            @if(!empty($delivery['maps_link']))
+                            <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">Google Maps</dt>
+                                <dd class="mt-1 text-sm sm:mt-0 sm:col-span-2">
+                                    <a href="{{ $delivery['maps_link'] }}" target="_blank" class="text-indigo-600 hover:underline">Buka lokasi di Maps</a>
+                                </dd>
+                            </div>
+                            @endif
                         </dl>
                     </div>
                 </div>
@@ -95,8 +113,8 @@
                 <!-- Ticket Details Card -->
                 <div class="bg-white shadow overflow-hidden sm:rounded-lg">
                     <div class="px-4 py-5 sm:px-6">
-                        <h3 class="text-lg leading-6 font-medium text-gray-900">Ticket Details</h3>
-                        <p class="mt-1 max-w-2xl text-sm text-gray-500">Information about purchased tickets.</p>
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Detail Pesanan</h3>
+                        <p class="mt-1 max-w-2xl text-sm text-gray-500">Item risol yang dipesan.</p>
                     </div>
                     <div class="border-t border-gray-200">
                         <div class="overflow-x-auto">

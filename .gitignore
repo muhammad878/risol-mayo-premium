@@ -17,3 +17,11 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Database SQLite (jangan upload ke GitHub)
+/database/database.sqlite
+/database/*.sqlite
+
+# Script fix sementara
+fix_db.php
+fix_payments_db.php

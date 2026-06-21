@@ -1,12 +1,12 @@
 @extends('layouts.organizer')
 
 @section('header')
-    Dashboard Event Organizer
+    Dashboard Penjual
 @endsection
 
 @section('content')
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <!-- Total Event -->
+        <!-- Total Menu -->
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-indigo-100 text-indigo-500 mr-4">
@@ -16,13 +16,13 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="text-sm font-medium text-gray-500">Total Event</div>
+                    <div class="text-sm font-medium text-gray-500">Total Menu</div>
                     <div class="text-3xl font-semibold">{{ $eventsCount ?? 0 }}</div>
                 </div>
             </div>
         </div>
 
-        <!-- Event Aktif -->
+        <!-- Menu Aktif -->
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-green-100 text-green-500 mr-4">
@@ -32,13 +32,13 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="text-sm font-medium text-gray-500">Event Aktif</div>
+                    <div class="text-sm font-medium text-gray-500">Menu Aktif</div>
                     <div class="text-3xl font-semibold">{{ $activeEventsCount ?? 0 }}</div>
                 </div>
             </div>
         </div>
 
-        <!-- Tiket Terjual -->
+        <!-- Porsi Terjual -->
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-blue-100 text-blue-500 mr-4">
@@ -48,7 +48,7 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="text-sm font-medium text-gray-500">Tiket Terjual</div>
+                    <div class="text-sm font-medium text-gray-500">Porsi Terjual</div>
                     <div class="text-3xl font-semibold">{{ $totalTicketsSold ?? 0 }}</div>
                 </div>
             </div>
@@ -74,7 +74,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <!-- Event Terbaru -->
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">Event Terbaru</h3>
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Menu Terbaru</h3>
             
             @if(isset($recentEvents) && count($recentEvents) > 0)
                 <div class="overflow-x-auto">
@@ -82,7 +82,7 @@
                         <thead>
                             <tr>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Nama Event
+                                    Nama Menu
                                 </th>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Tanggal
@@ -129,14 +129,14 @@
                 </div>
                 <div class="mt-4">
                     <a href="{{ route('organizer.events.index') }}" class="text-indigo-600 hover:text-indigo-900 text-sm font-medium">
-                        Lihat Semua Event →
+                        Lihat Semua Menu →
                     </a>
                 </div>
             @else
                 <div class="text-center py-4">
-                    <p class="text-gray-500">Belum ada event yang dibuat</p>
+                    <p class="text-gray-500">Belum ada menu yang ditambahkan</p>
                     <a href="{{ route('organizer.events.create') }}" class="mt-2 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Buat Event Baru
+                        Tambah Menu Baru
                     </a>
                 </div>
             @endif
@@ -155,7 +155,7 @@
                                     Pembeli
                                 </th>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Event
+                                    Menu
                                 </th>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Jumlah
@@ -175,7 +175,7 @@
                                         {{ $transaction->event_name }}
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        {{ $transaction->ticket_count }} tiket
+                                        {{ $transaction->ticket_count }} pcs
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         @if($transaction->status == 'pending')
@@ -208,7 +208,7 @@
                 </div>
             @else
                 <div class="text-center py-4">
-                    <p class="text-gray-500">Belum ada pesanan tiket</p>
+                    <p class="text-gray-500">Belum ada pesanan</p>
                 </div>
             @endif
         </div>
@@ -216,9 +216,9 @@
 
     <!-- Grafik Bulanan Placeholder -->
     <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6 mb-8">
-        <h3 class="text-lg font-medium text-gray-900 mb-4">Statistik Penjualan Tiket</h3>
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Statistik Penjualan</h3>
         <div class="h-64 bg-gray-100 flex items-center justify-center">
-            <p class="text-gray-500">Grafik penjualan tiket akan ditampilkan di sini</p>
+            <p class="text-gray-500">Grafik penjualan akan ditampilkan di sini</p>
         </div>
     </div>
 
@@ -228,14 +228,14 @@
             <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
-            Buat Event Baru
+            Tambah Menu Baru
         </a>
         
         <a href="{{ route('organizer.events.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
             <svg class="-ml-1 mr-2 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
-            Kelola Event
+            Kelola Menu
         </a>
         
         <a href="{{ route('organizer.orders') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">

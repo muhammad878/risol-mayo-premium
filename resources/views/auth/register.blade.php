@@ -19,14 +19,7 @@
                 <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             </div>
 
-            <div class="mt-4">
-                <x-label for="role" value="{{ __('Daftar Sebagai') }}" />
-                <select id="role" name="role" class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm block mt-1 w-full">
-                    <option value="user">Pengguna Biasa</option>
-                    <option value="eo">Event Organizer (EO)</option>
-                    <option value="admin">Admin</option>
-                </select>
-            </div>
+            <input type="hidden" name="role" value="user">
 
             <div class="mt-4">
                 <x-label for="password" value="{{ __('Password') }}" />

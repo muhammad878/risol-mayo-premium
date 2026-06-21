@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Tentang Kami - KonserKUY')
+@section('title', 'Tentang Kami - Risol Mayo Premium')
 
 @section('content')
 <div class="bg-slate-50">
@@ -25,8 +25,8 @@
             </div>
         </div>
         <div class="container mx-auto px-4 py-16 relative">
-            <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-fade-in-up">Tentang KonserKUY</h1>
-            <p class="text-xl opacity-90 animate-fade-in-up">Platform ticketing konser #1 di Indonesia</p>
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-fade-in-up">Tentang Risol Mayo Premium</h1>
+            <p class="text-xl opacity-90 animate-fade-in-up">Risol mayo premium homemade — gurih, renyah, dan bikin ketagihan</p>
         </div>
     </div>
 
@@ -37,10 +37,10 @@
             <div class="mb-14">
                 <h2 class="text-3xl font-bold text-gradient mb-6">Siapa Kami</h2>
                 <p class="text-slate-700 mb-5 text-lg leading-relaxed">
-                    KonserKUY adalah platform ticketing konser terdepan di Indonesia yang didirikan pada tahun 2023. Kami berkomitmen untuk menyediakan pengalaman pembelian tiket konser yang mudah, aman, dan terpercaya bagi para penggemar musik dan event di seluruh Indonesia.
+                    Risol Mayo Premium adalah usaha kuliner risol mayo homemade yang berkomitmen menghadirkan cita rasa premium — kulit renyah, isian melimpah, dan bumbu mayo yang pas di lidah.
                 </p>
                 <p class="text-slate-700 mb-5 text-lg leading-relaxed">
-                    Sebagai platform yang menghubungkan event organizer dengan penggemar musik, KonserKUY memastikan setiap transaksi tiket berlangsung dengan transparan dan aman. Kami telah menjadi mitra tepercaya bagi ratusan penyelenggara konser dan event musik di Indonesia.
+                    Melalui platform online ini, Anda bisa memesan berbagai varian risol mayo premium dengan mudah, aman, dan cepat. Kami melayani pemesanan harian maupun borongan untuk acara, kantor, dan keluarga.
                 </p>
             </div>
 
@@ -48,7 +48,7 @@
             <div class="mb-14">
                 <h2 class="text-3xl font-bold text-gradient mb-6">Misi Kami</h2>
                 <p class="text-slate-700 mb-5 text-lg leading-relaxed">
-                    Misi kami adalah menjadi jembatan antara penyelenggara konser dan penggemar musik dengan menyediakan platform ticketing yang inovatif, mudah digunakan, dan aman. Kami berkomitmen untuk:
+                    Misi kami adalah menghadirkan risol mayo premium homemade yang konsisten enaknya, dari dapur ke meja Anda — lewat pemesanan online yang mudah, aman, dan terpercaya. Kami berkomitmen untuk:
                 </p>
                 <ul class="list-none pl-0 text-slate-700 space-y-4 mb-6">
                     <li class="flex items-start">
@@ -57,7 +57,7 @@
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <span>Memastikan setiap tiket yang dijual adalah tiket asli dan sah</span>
+                        <span>Membuat risol fresh setiap hari dengan bahan pilihan dan resep yang terjaga kualitasnya</span>
                     </li>
                     <li class="flex items-start">
                         <span class="bg-gradient-primary rounded-full p-1 mr-3 text-white flex-shrink-0 mt-1">
@@ -65,7 +65,7 @@
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <span>Menyediakan proses pembelian yang mudah dan cepat bagi para pelanggan</span>
+                        <span>Menyediakan proses pemesanan yang mudah, cepat, dan transparan bagi setiap pelanggan</span>
                     </li>
                     <li class="flex items-start">
                         <span class="bg-gradient-primary rounded-full p-1 mr-3 text-white flex-shrink-0 mt-1">
@@ -73,7 +73,7 @@
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <span>Memberikan tools dan solusi terbaik bagi penyelenggara konser untuk memasarkan event mereka</span>
+                        <span>Menawarkan berbagai varian rasa dan paket borongan untuk acara, kantor, dan keluarga</span>
                     </li>
                     <li class="flex items-start">
                         <span class="bg-gradient-primary rounded-full p-1 mr-3 text-white flex-shrink-0 mt-1">
@@ -81,7 +81,7 @@
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <span>Mendukung pertumbuhan industri musik live di Indonesia</span>
+                        <span>Mengembangkan usaha kuliner risol mayo yang dipercaya di komunitas sekitar</span>
                     </li>
                     <li class="flex items-start">
                         <span class="bg-gradient-primary rounded-full p-1 mr-3 text-white flex-shrink-0 mt-1">
@@ -89,14 +89,14 @@
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <span>Menciptakan pengalaman belanja tiket online yang aman dan nyaman</span>
+                        <span>Menciptakan pengalaman memesan makanan online yang nyaman dan memuaskan</span>
                     </li>
                 </ul>
             </div>
 
             <!-- Why Choose Us -->
             <div class="mb-14">
-                <h2 class="text-3xl font-bold text-gradient mb-8">Mengapa Memilih KonserKUY</h2>
+                <h2 class="text-3xl font-bold text-gradient mb-8">Mengapa Memilih Risol Mayo Premium</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="p-6 bg-slate-50 rounded-xl hover-lift transition duration-300 border border-slate-100">
                         <div class="w-14 h-14 bg-gradient-primary rounded-full flex items-center justify-center mb-5 shadow-lg">
@@ -104,8 +104,8 @@
                                 <path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V6a2 2 0 012-2h1V3a1 1 0 011-1zm2 3v1a1 1 0 11-2 0V5H3v4h14V5h-2v1a1 1 0 11-2 0V5H7zm-2 8v2h2v-2H5zm0-4v2h2V9H5zm6 4v2h2v-2h-2zm0-4v2h2V9h-2zm-3 0v2h2V9H8zm0 4v2h2v-2H8z" clip-rule="evenodd" />
                             </svg>
                         </div>
-                        <h3 class="font-bold text-slate-800 text-xl mb-3">Jaminan Tiket Asli</h3>
-                        <p class="text-slate-600">Semua tiket yang dijual di platform KonserKUY dijamin keasliannya dan langsung dari penyelenggara resmi.</p>
+                        <h3 class="font-bold text-slate-800 text-xl mb-3">Risol Fresh & Premium</h3>
+                        <p class="text-slate-600">Semua risol dibuat fresh dengan bahan berkualitas dan resep premium yang konsisten setiap hari.</p>
                     </div>
                     
                     <div class="p-6 bg-slate-50 rounded-xl hover-lift transition duration-300 border border-slate-100">
@@ -136,29 +136,26 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="text-center hover-lift transition duration-300">
                         <div class="w-36 h-36 rounded-full bg-gradient-primary mx-auto mb-5 relative overflow-hidden shadow-xl">
-                            <!-- Placeholder for actual photo -->
-                            <div class="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold">JD</div>
+                            <div class="absolute inset-0 flex items-center justify-center text-white text-3xl font-bold">LN</div>
                         </div>
-                        <h3 class="font-bold text-slate-800 text-xl mb-1">John Doe</h3>
-                        <p class="text-slate-500">Chief Executive Officer</p>
+                        <h3 class="font-bold text-slate-800 text-xl mb-1">Ibu Hj. Laili Niamah</h3>
+                        <p class="text-slate-500">Pendiri & penggagas resep risol kami</p>
                     </div>
                     
                     <div class="text-center hover-lift transition duration-300">
                         <div class="w-36 h-36 rounded-full bg-gradient-primary mx-auto mb-5 relative overflow-hidden shadow-xl">
-                            <!-- Placeholder for actual photo -->
-                            <div class="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold">JS</div>
+                            <div class="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold">DK</div>
                         </div>
-                        <h3 class="font-bold text-slate-800 text-xl mb-1">Jane Smith</h3>
-                        <p class="text-slate-500">Chief Technology Officer</p>
+                        <h3 class="font-bold text-slate-800 text-xl mb-1">Tim Dapur</h3>
+                        <p class="text-slate-500">Yang setiap hari menggoreng dan menyiapkan risol hangat</p>
                     </div>
                     
                     <div class="text-center hover-lift transition duration-300">
                         <div class="w-36 h-36 rounded-full bg-gradient-primary mx-auto mb-5 relative overflow-hidden shadow-xl">
-                            <!-- Placeholder for actual photo -->
-                            <div class="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold">RJ</div>
+                            <div class="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold">CS</div>
                         </div>
-                        <h3 class="font-bold text-slate-800 text-xl mb-1">Robert Johnson</h3>
-                        <p class="text-slate-500">Chief Marketing Officer</p>
+                        <h3 class="font-bold text-slate-800 text-xl mb-1">Tim Layanan</h3>
+                        <p class="text-slate-500">Yang membantu pesan, konfirmasi, dan menjawab pertanyaan Anda</p>
                     </div>
                 </div>
             </div>
@@ -167,20 +164,20 @@
             <div class="mt-16 bg-slate-50 p-8 rounded-2xl border border-slate-100">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
                     <div class="p-4">
-                        <div class="text-4xl font-bold text-gradient mb-2">500+</div>
-                        <p class="text-slate-600">Konser Diselenggarakan</p>
+                        <div class="text-4xl font-bold text-gradient mb-2">8+</div>
+                        <p class="text-slate-600">Menu Risol Pilihan</p>
                     </div>
                     <div class="p-4">
-                        <div class="text-4xl font-bold text-gradient mb-2">50,000+</div>
+                        <div class="text-4xl font-bold text-gradient mb-2">1.000+</div>
                         <p class="text-slate-600">Pelanggan Puas</p>
                     </div>
                     <div class="p-4">
-                        <div class="text-4xl font-bold text-gradient mb-2">100+</div>
-                        <p class="text-slate-600">Event Organizer Partner</p>
+                        <div class="text-4xl font-bold text-gradient mb-2">4</div>
+                        <p class="text-slate-600">Varian Rasa Premium</p>
                     </div>
                     <div class="p-4">
-                        <div class="text-4xl font-bold text-gradient mb-2">30+</div>
-                        <p class="text-slate-600">Kota di Indonesia</p>
+                        <div class="text-4xl font-bold text-gradient mb-2">100%</div>
+                        <p class="text-slate-600">Homemade Setiap Hari</p>
                     </div>
                 </div>
             </div>

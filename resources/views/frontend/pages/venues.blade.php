@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Venue Konser - KonserKUY')
+@section('title', 'Lokasi Jualan - Risol Mayo Premium')
 
 @section('content')
 <div class="bg-slate-50">

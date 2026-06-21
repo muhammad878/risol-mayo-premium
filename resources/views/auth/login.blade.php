@@ -9,8 +9,8 @@
         </x-slot>
 
         <div class="text-center mb-4">
-            <h2 class="text-xl font-bold text-gray-700">Login KonserKUY</h2>
-            <p class="text-sm text-gray-500 mt-1">Login untuk akses Pengguna, Penyelenggara Event, dan Admin</p>
+            <h2 class="text-xl font-bold text-gray-700">Login Risol Mayo Premium</h2>
+            <p class="text-sm text-gray-500 mt-1">Login untuk akses Pelanggan, Penjual, dan Admin</p>
         </div>
 
         <x-validation-errors class="mb-4" />
@@ -56,9 +56,9 @@
 
         <!-- Tambahkan debugging info -->
         <div class="my-4 text-center text-sm">
-            <p><strong>Login EO:</strong> eo@example.com / password</p>
+            <p><strong>Login Penjual:</strong> eo@example.com / password</p>
             <p><strong>Login Admin:</strong> admin@example.com / password</p>
-            <p><strong>Login User:</strong> user@example.com / password</p>
+            <p><strong>Login Pelanggan:</strong> user@example.com / password</p>
         </div>
     </x-authentication-card>
 </x-guest-layout>

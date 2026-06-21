@@ -292,8 +292,8 @@ class CartController extends Controller
             }
             
             // Hitung total
-            $tax = $subtotal * 0.11; // 11% tax
-            $serviceFee = 50000; // Fixed service fee
+            $tax = 0; // No tax
+            $serviceFee = 5000; // Fixed service fee
             $total = $subtotal + $tax + $serviceFee;
             
             // Return view dengan data
@@ -329,8 +329,23 @@ class CartController extends Controller
     public function processOrder(Request $request)
     {
         $request->validate([
-            'payment_method' => 'required|in:credit_card,bank_transfer,e_wallet',
+            'buyer_name' => 'required|string|max:255',
+            'buyer_phone' => 'required|string|max:20',
+            'delivery_address' => 'required|string|max:1000',
+            'address_notes' => 'nullable|string|max:1000',
+            'maps_link' => 'nullable|string|max:2000',
+            'payment_method' => 'nullable|string|max:50',
         ]);
+
+        $deliveryNotes = json_encode([
+            'buyer_name' => $request->buyer_name,
+            'buyer_phone' => $request->buyer_phone,
+            'delivery_address' => $request->delivery_address,
+            'address_notes' => $request->address_notes ?? '',
+            'maps_link' => $request->maps_link ?? '',
+        ], JSON_UNESCAPED_UNICODE);
+
+        $paymentMethod = $request->input('payment_method', 'cod');
         
         // Get cart items from session
         $cart = session()->get('cart', []);
@@ -436,8 +451,8 @@ class CartController extends Controller
         }
         
         // Calculate total
-        $tax = $subtotal * 0.11; // 11% tax
-        $serviceFee = 50000; // Fixed service fee
+        $tax = 0; // No tax
+        $serviceFee = 5000; // Fixed service fee
         $total = $subtotal + $tax + $serviceFee;
         
         // Get primary event
@@ -462,8 +477,12 @@ class CartController extends Controller
                 'user_id' => auth()->id(),
                 'event_id' => $primaryEventId,
                 'total_amount' => $total,
-                'status' => 'paid',
+                'status' => 'pending',
             ];
+
+            if (Schema::hasColumn('orders', 'notes')) {
+                $orderDbData['notes'] = $deliveryNotes;
+            }
             
             // Add optional columns if they exist
             if ($hasOrderNumberColumn) {
@@ -471,11 +490,11 @@ class CartController extends Controller
             }
             
             if ($hasPaymentStatusColumn) {
-                $orderDbData['payment_status'] = 'paid';
+                $orderDbData['payment_status'] = 'pending';
             }
             
             if ($hasPaymentMethodColumn) {
-                $orderDbData['payment_method'] = $request->payment_method;
+                $orderDbData['payment_method'] = $paymentMethod;
             }
             
             // Create the order
@@ -602,7 +621,8 @@ class CartController extends Controller
             'checkout_total' => $total,
             'checkout_events' => $events,
             'checkout_date' => now()->format('d F Y, H:i'),
-            'checkout_payment_status' => 'LUNAS'
+            'checkout_payment_status' => 'MENUNGGU KONFIRMASI',
+            'checkout_delivery' => json_decode($deliveryNotes, true),
         ]);
         
         // Debug log to see what we're saving
@@ -627,6 +647,10 @@ class CartController extends Controller
             'events' => array_keys($events),
             'item_count' => count($orderData)
         ]);
+        
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json(['success' => true]);
+        }
         
         // Redirect to success page
         return redirect()->route('checkout.success');
@@ -704,135 +728,85 @@ class CartController extends Controller
         $ticketsAdded = false;
         $ticketsProcessed = [];
         
-        // Process each ticket untuk frontend tickets dari event detail
+        // Process each ticket from event detail (database tickets or fallback id 0)
         foreach ($ticketIds as $index => $ticketId) {
-            // Skip jika tidak ada index yang sesuai di array quantities
             if (!isset($quantities[$index])) {
                 Log::warning('Missing quantity for ticket', ['ticket_id' => $ticketId, 'index' => $index]);
                 continue;
             }
-            
+
             $quantity = (int) $quantities[$index];
-            
-            // Skip tickets with zero quantity
+
             if ($quantity <= 0) {
-                Log::debug('Skipping ticket with zero quantity', ['ticket_id' => $ticketId, 'index' => $index]);
                 continue;
             }
 
-            // -- PERHATIAN: Semua jenis tiket berikut adalah untuk tiket yang dibuat di FrontendController --
-            
-            // Ciptakan composite key untuk tiket yang unik per event
             $compositeKey = $eventId . '_' . $ticketId;
-            
-            // Tambahkan tiket ke cart berdasarkan tipe tiket
-            if ($ticketId == 1) {
-                // Regular ticket (standard)
-                Log::info('Adding Regular ticket to cart', [
-                    'event_id' => $event->id,
-                    'ticket_id' => $ticketId,
-                    'composite_key' => $compositeKey,
-                    'quantity' => $quantity, 
-                    'price' => $event->ticket_price
-                ]);
-                
+
+            // Fallback: menu tanpa record tiket di DB (id = 0)
+            if ((int) $ticketId === 0) {
+                $remaining = max(0, (int) $event->ticket_quantity);
+                if ($quantity > $remaining) {
+                    return back()->withErrors(['message' => 'Jumlah pesanan melebihi stok yang tersedia.']);
+                }
+
                 $cart[$compositeKey] = [
                     'event_id' => $event->id,
                     'event_title' => $event->title,
                     'event_date' => $event->date,
                     'event_location' => $event->location,
                     'event_poster' => $event->poster_path,
-                    'ticket_id' => $ticketId,
-                    'ticket_name' => 'Regular',
-                    'ticket_type' => 'standard',
-                    'ticket_description' => 'Basic ticket with standard seating',
+                    'ticket_id' => 0,
+                    'ticket_name' => 'Paket',
+                    'ticket_type' => 'paket',
+                    'ticket_description' => $event->description,
                     'quantity' => $quantity,
                     'price' => $event->ticket_price,
                 ];
-                
+
                 $ticketsAdded = true;
-                $ticketsProcessed[] = [
-                    'id' => $compositeKey,
-                    'event_id' => $event->id,
-                    'ticket_id' => $ticketId,
-                    'name' => 'Regular',
-                    'quantity' => $quantity,
-                    'price' => $event->ticket_price
-                ];
-            } 
-            else if ($ticketId == 2) {
-                // Premium ticket
-                $price = $event->ticket_price * 2;
-                Log::info('Adding Premium ticket to cart', [
-                    'event_id' => $event->id,
-                    'ticket_id' => $ticketId,
-                    'composite_key' => $compositeKey,
-                    'quantity' => $quantity, 
-                    'price' => $price
-                ]);
-                
-                $cart[$compositeKey] = [
-                    'event_id' => $event->id,
-                    'event_title' => $event->title,
-                    'event_date' => $event->date,
-                    'event_location' => $event->location,
-                    'event_poster' => $event->poster_path,
-                    'ticket_id' => $ticketId,
-                    'ticket_name' => 'Premium',
-                    'ticket_type' => 'premium',
-                    'ticket_description' => 'Premium seating with better view',
-                    'quantity' => $quantity,
-                    'price' => $price,
-                ];
-                
-                $ticketsAdded = true;
-                $ticketsProcessed[] = [
-                    'id' => $compositeKey,
-                    'event_id' => $event->id,
-                    'ticket_id' => $ticketId,
-                    'name' => 'Premium',
-                    'quantity' => $quantity,
-                    'price' => $price
-                ];
-            } 
-            else if ($ticketId == 3) {
-                // VIP ticket
-                $price = $event->ticket_price * 4;
-                Log::info('Adding VIP ticket to cart', [
-                    'event_id' => $event->id,
-                    'ticket_id' => $ticketId,
-                    'composite_key' => $compositeKey,
-                    'quantity' => $quantity, 
-                    'price' => $price
-                ]);
-                
-                $cart[$compositeKey] = [
-                    'event_id' => $event->id,
-                    'event_title' => $event->title,
-                    'event_date' => $event->date,
-                    'event_location' => $event->location,
-                    'event_poster' => $event->poster_path,
-                    'ticket_id' => $ticketId,
-                    'ticket_name' => 'VIP',
-                    'ticket_type' => 'vip',
-                    'ticket_description' => 'VIP package with exclusive merchandise',
-                    'quantity' => $quantity,
-                    'price' => $price,
-                ];
-                
-                $ticketsAdded = true;
-                $ticketsProcessed[] = [
-                    'id' => $compositeKey,
-                    'event_id' => $event->id,
-                    'ticket_id' => $ticketId,
-                    'name' => 'VIP',
-                    'quantity' => $quantity,
-                    'price' => $price
-                ];
+                $ticketsProcessed[] = ['id' => $compositeKey, 'ticket_id' => 0, 'quantity' => $quantity];
+                continue;
             }
-            else {
-                Log::warning('Unknown ticket type', ['ticket_id' => $ticketId]);
+
+            $ticket = Ticket::with('event')->find($ticketId);
+
+            if (!$ticket || (int) $ticket->event_id !== (int) $event->id) {
+                Log::warning('Ticket not found or wrong event', ['ticket_id' => $ticketId, 'event_id' => $event->id]);
+                continue;
             }
+
+            if (!$ticket->isAvailable()) {
+                return back()->withErrors(['message' => 'Paket "' . $ticket->ticket_type . '" tidak tersedia.']);
+            }
+
+            if ($quantity > $ticket->remaining) {
+                return back()->withErrors(['message' => 'Jumlah pesanan melebihi stok tersedia untuk ' . $ticket->ticket_type . '.']);
+            }
+
+            $cart[$compositeKey] = [
+                'event_id' => $event->id,
+                'event_title' => $event->title,
+                'event_date' => $event->date,
+                'event_location' => $event->location,
+                'event_poster' => $event->poster_path,
+                'ticket_id' => $ticket->id,
+                'ticket_name' => $ticket->ticket_type,
+                'ticket_type' => $ticket->ticket_type,
+                'ticket_description' => $event->description,
+                'quantity' => $quantity,
+                'price' => $ticket->price,
+            ];
+
+            $ticketsAdded = true;
+            $ticketsProcessed[] = [
+                'id' => $compositeKey,
+                'event_id' => $event->id,
+                'ticket_id' => $ticket->id,
+                'name' => $ticket->ticket_type,
+                'quantity' => $quantity,
+                'price' => $ticket->price,
+            ];
         }
         
         // Save cart to session
@@ -849,7 +823,7 @@ class CartController extends Controller
         // Redirect based on if tickets were added
         if (!$ticketsAdded) {
             Log::error('No tickets were added to cart', ['request_data' => $request->all()]);
-            return back()->withErrors(['message' => 'Tidak ada tiket yang berhasil ditambahkan. Silakan pilih minimal 1 tiket.']);
+            return back()->withErrors(['message' => 'Tidak ada pesanan yang ditambahkan. Silakan pilih minimal 1 paket.']);
         }
         
         // Direct redirect to checkout
@@ -861,7 +835,7 @@ class CartController extends Controller
             ]);
             
             // Redirect to checkout page
-            return redirect()->route('checkout')->with('success', 'Tiket berhasil ditambahkan ke keranjang.');
+            return redirect()->route('checkout')->with('success', 'Pesanan berhasil ditambahkan ke keranjang.');
         } catch(\Exception $e) {
             Log::error('Exception during redirect to checkout', [
                 'message' => $e->getMessage(),

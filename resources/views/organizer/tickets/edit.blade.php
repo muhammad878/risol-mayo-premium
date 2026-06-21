@@ -1,21 +1,21 @@
 @extends('layouts.organizer')
 
 @section('header')
-    Edit Tiket
+    Edit Paket
 @endsection
 
 @section('content')
     <div class="max-w-7xl mx-auto">
         <div class="mb-6 flex justify-between items-center">
             <div>
-                <h1 class="text-2xl font-semibold text-gray-900">Edit Tiket: {{ $ticket->ticket_type }}</h1>
-                <p class="mt-1 text-sm text-gray-500">Update informasi untuk kategori tiket ini</p>
+                <h1 class="text-2xl font-semibold text-gray-900">Edit Paket: {{ $ticket->ticket_type }}</h1>
+                <p class="mt-1 text-sm text-gray-500">Perbarui informasi varian paket ini</p>
             </div>
             <a href="{{ route('organizer.tickets.index', $event->id) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg class="-ml-1 mr-2 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
-                Kembali ke Daftar Tiket
+                Kembali ke Daftar Paket
             </a>
         </div>
         
@@ -35,13 +35,13 @@
                         </div>
                         
                         <div>
-                            <label for="type" class="block text-sm font-medium text-gray-700">Tipe Tiket</label>
+                            <label for="type" class="block text-sm font-medium text-gray-700">Tipe Paket</label>
                             <select name="type" id="type" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                                <option value="regular" {{ $ticket->type == 'regular' ? 'selected' : '' }}>Regular</option>
-                                <option value="vip" {{ $ticket->type == 'vip' ? 'selected' : '' }}>VIP</option>
-                                <option value="early_bird" {{ $ticket->type == 'early_bird' ? 'selected' : '' }}>Early Bird</option>
-                                <option value="student" {{ $ticket->type == 'student' ? 'selected' : '' }}>Student</option>
-                                <option value="other" {{ $ticket->type == 'other' ? 'selected' : '' }}>Other</option>
+                                <option value="regular" {{ $ticket->type == 'regular' ? 'selected' : '' }}>Reguler</option>
+                                <option value="vip" {{ $ticket->type == 'vip' ? 'selected' : '' }}>Premium</option>
+                                <option value="early_bird" {{ $ticket->type == 'early_bird' ? 'selected' : '' }}>Promo</option>
+                                <option value="student" {{ $ticket->type == 'student' ? 'selected' : '' }}>Hemat</option>
+                                <option value="other" {{ $ticket->type == 'other' ? 'selected' : '' }}>Lainnya</option>
                             </select>
                             @error('type')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -57,10 +57,10 @@
                         </div>
                         
                         <div>
-                            <label for="quantity" class="block text-sm font-medium text-gray-700">Jumlah Tiket</label>
+                            <label for="quantity" class="block text-sm font-medium text-gray-700">Stok Paket</label>
                             <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $ticket->quota) }}" min="{{ $ticket->sold }}" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                             @if($ticket->sold > 0)
-                                <p class="mt-1 text-xs text-amber-600">Tiket terjual: {{ $ticket->sold }}. Jumlah tiket tidak dapat dikurangi di bawah jumlah yang sudah terjual.</p>
+                                <p class="mt-1 text-xs text-amber-600">Sudah terjual: {{ $ticket->sold }} pcs. Stok tidak dapat dikurangi di bawah jumlah yang sudah terjual.</p>
                             @endif
                             @error('quantity')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -93,15 +93,15 @@
                 <h2 class="text-lg font-medium text-gray-900 mb-4">Informasi Penjualan</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div class="bg-gray-50 p-4 rounded-md">
-                        <span class="block text-gray-500">Total Tiket</span>
+                        <span class="block text-gray-500">Total Stok</span>
                         <span class="text-xl font-medium">{{ $ticket->quota }}</span>
                     </div>
                     <div class="bg-gray-50 p-4 rounded-md">
-                        <span class="block text-gray-500">Tiket Tersisa</span>
+                        <span class="block text-gray-500">Stok Tersisa</span>
                         <span class="text-xl font-medium">{{ $ticket->quota - $ticket->sold }}</span>
                     </div>
                     <div class="bg-gray-50 p-4 rounded-md">
-                        <span class="block text-gray-500">Tiket Terjual</span>
+                        <span class="block text-gray-500">Terjual</span>
                         <span class="text-xl font-medium">{{ $ticket->sold }}</span>
                     </div>
                 </div>

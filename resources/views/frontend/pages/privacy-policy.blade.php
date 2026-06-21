@@ -187,8 +187,9 @@
                     Jika Anda memiliki pertanyaan atau kekhawatiran tentang Kebijakan Privasi ini atau praktik data kami, silakan hubungi kami di:
                 </p>
                 <p class="text-gray-700">
-                    Email: privacy@konserkuy.com<br>
-                    Alamat: Jl. Musik Raya No. 88, Jakarta Selatan, DKI Jakarta, Indonesia
+                    Email: <a href="mailto:info@risolmayopremium.id" class="text-primary-600 hover:underline">info@risolmayopremium.id</a><br>
+                    Telepon: <a href="tel:+6285950109136" class="text-primary-600 hover:underline">+62 859 5010 9136</a><br>
+                    Alamat: Ds. Rengging, RT 09/RW 02, Pecangaan, Jepara, Jawa Tengah, Indonesia
                 </p>
             </div>
         </div>

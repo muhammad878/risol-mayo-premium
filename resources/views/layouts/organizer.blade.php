@@ -8,7 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }} - Event Organizer</title>
+        <title>{{ config('app.name', 'Risol Mayo Premium') }} - Panel Penjual</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -66,9 +66,9 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sky-300 mr-3" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                             </svg>
-                            <h1 class="text-2xl font-bold tracking-tight text-white">KonserKUY</h1>
+                            <h1 class="text-2xl font-bold tracking-tight text-white">{{ config('app.name', 'Risol Mayo Premium') }}</h1>
                         </div>
-                        <p class="text-xs text-sky-200 mt-2">Organizer Dashboard</p>
+                        <p class="text-xs text-sky-200 mt-2">Dashboard Penjual</p>
                     </div>
                     
                     <nav class="mt-6 px-3">
@@ -87,7 +87,7 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                    Kelola Event
+                                    Kelola Menu
                                 </a>
                             </li>
                             <li>

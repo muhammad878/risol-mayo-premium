@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'redirect.role' => \App\Http\Middleware\RedirectBasedOnRole::class,
             'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         ]);
+        
+        $middleware->validateCsrfTokens(except: [
+            'midtrans/notification',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

@@ -1,138 +1,205 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Ticket Details') }}
+            {{ __('Detail Pesanan') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
-                <div class="flex justify-between items-start mb-6">
-                    <div>
-                        <h3 class="text-2xl font-bold text-gray-800">
-                            @if ($ticket->order && $ticket->order->event)
-                                {{ $ticket->order->event->title }}
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+        .receipt-font { font-family: 'Courier Prime', 'Courier New', monospace; }
+        .dashed-divider { border: none; border-top: 2px dashed #d1d5db; }
+        .receipt-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 4px 0; }
+        .stamp-active  { border: 3px solid #16a34a; color: #16a34a; transform: rotate(-12deg); }
+        .stamp-expired { border: 3px solid #dc2626; color: #dc2626; transform: rotate(-12deg); }
+        .stamp-used    { border: 3px solid #2563eb; color: #2563eb; transform: rotate(-12deg); }
+        .receipt-stamp { display: inline-block; padding: 6px 16px; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 4px; opacity: 0.85; }
+        @media print { .no-print { display: none !important; } }
+    </style>
+
+    <div class="py-10">
+        <div class="max-w-md mx-auto px-4">
+
+            {{-- Back button --}}
+            <div class="mb-6 no-print">
+                <a href="{{ route('tickets.hub') }}" class="inline-flex items-center gap-2 text-sm font-medium text-amber-700 hover:text-amber-900 bg-white px-4 py-2 rounded-full shadow-sm border border-amber-200 hover:shadow-md transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Kembali ke Pesanan & Pembayaran
+                </a>
+            </div>
+
+            {{-- RECEIPT CARD --}}
+            <div class="bg-white shadow-2xl rounded-t-2xl overflow-visible" style="box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+
+                {{-- Store Header --}}
+                <div class="bg-gradient-to-br from-amber-500 to-orange-600 px-6 pt-8 pb-6 text-center rounded-t-2xl">
+                    <div class="text-amber-100 text-xs tracking-[0.3em] uppercase font-semibold opacity-80 mb-2">Risol Mayo Premium</div>
+                    <div class="receipt-font text-white text-3xl font-bold tracking-wide mb-1">🥐 STRUK PESANAN</div>
+                    <div class="text-amber-100 text-xs tracking-widest">— Dapur Utama —</div>
+                    @if($ticket->order && $ticket->order->event)
+                    <div class="mt-3 text-amber-100 text-xs">📍 {{ $ticket->order->event->location ?? 'Dapur Utama' }}</div>
+                    @endif
+                </div>
+
+                {{-- RECEIPT BODY --}}
+                <div class="receipt-font bg-amber-50 bg-opacity-30 px-6 py-5">
+
+                    {{-- Order code --}}
+                    <div class="text-center mb-4">
+                        <div class="text-gray-500 text-xs tracking-widest uppercase mb-1">No. Pesanan</div>
+                        <div class="text-gray-900 font-bold text-xl tracking-wider">#{{ $ticket->code }}</div>
+                        <div class="text-gray-400 text-xs mt-1">{{ $ticket->created_at->format('d M Y, H:i') }} WIB</div>
+                    </div>
+
+                    <hr class="dashed-divider my-3">
+
+                    {{-- Menu Item --}}
+                    @if($ticket->order && $ticket->order->event)
+                    <div class="mb-3">
+                        <div class="text-gray-400 text-xs uppercase tracking-widest mb-2">Item Pesanan</div>
+                        <div class="receipt-row">
+                            <div class="flex-1 pr-3">
+                                <div class="text-gray-900 font-bold text-sm leading-snug">{{ $ticket->order->event->title }}</div>
+                                <div class="text-gray-400 text-xs mt-0.5">Menu Spesial</div>
+                            </div>
+                            <div class="text-right text-xs text-gray-500">1 pkt</div>
+                        </div>
+                    </div>
+                    <hr class="dashed-divider my-3">
+                    @endif
+
+                    {{-- Detail rows --}}
+                    <div class="space-y-2 mb-3">
+                        <div class="text-gray-400 text-xs uppercase tracking-widest mb-2">Detail</div>
+
+                        <div class="receipt-row text-sm">
+                            <span class="text-gray-500">Kode Pesanan</span>
+                            <span class="text-gray-900 font-bold text-xs">{{ $ticket->code }}</span>
+                        </div>
+
+                        @if($ticket->order)
+                        <div class="receipt-row text-sm">
+                            <span class="text-gray-500">No. Pembayaran</span>
+                            <span class="text-gray-900 font-semibold text-xs">{{ $ticket->order->order_number ?? '—' }}</span>
+                        </div>
+                        @endif
+
+                        <div class="receipt-row text-sm">
+                            <span class="text-gray-500">Tanggal Rilis</span>
+                            <span class="text-gray-900 font-semibold text-xs">
+                                @if($ticket->event_date)
+                                    {{ $ticket->event_date->format('d M Y, H:i') }}
+                                @elseif($ticket->order && $ticket->order->event)
+                                    {{ \Carbon\Carbon::parse($ticket->order->event->date)->format('d M Y, H:i') }}
+                                @else
+                                    —
+                                @endif
+                            </span>
+                        </div>
+
+                        @if($ticket->order && $ticket->order->event)
+                        <div class="receipt-row text-sm">
+                            <span class="text-gray-500">Dapur</span>
+                            <span class="text-gray-900 font-semibold text-xs text-right" style="max-width:55%">{{ $ticket->order->event->location }}</span>
+                        </div>
+                        @endif
+
+                        @if($ticket->order && $ticket->order->total_amount)
+                        <div class="receipt-row text-sm">
+                            <span class="text-gray-500">Total Bayar</span>
+                            <span class="text-gray-900 font-bold">Rp {{ number_format($ticket->order->total_amount, 0, ',', '.') }}</span>
+                        </div>
+                        @endif
+
+                        @if($ticket->is_used && $ticket->used_at)
+                        <div class="receipt-row text-sm">
+                            <span class="text-gray-500">Diambil Pada</span>
+                            <span class="text-gray-900 font-semibold text-xs">{{ $ticket->used_at->format('d M Y, H:i') }}</span>
+                        </div>
+                        @endif
+                    </div>
+
+                    <hr class="dashed-divider my-3">
+
+                    {{-- Status stamp --}}
+                    <div class="flex items-center justify-between my-3">
+                        <div class="text-gray-400 text-xs uppercase tracking-widest">Status</div>
+                        <div>
+                            @if($ticket->is_used)
+                                <span class="receipt-stamp stamp-used">✓ SELESAI</span>
+                            @elseif($ticket->event_date && $ticket->event_date < now())
+                                <span class="receipt-stamp stamp-expired">✗ EXPIRED</span>
                             @else
-                                Unknown Event
+                                <span class="receipt-stamp stamp-active">✓ AKTIF</span>
                             @endif
-                        </h3>
-                        <p class="text-gray-600 mt-1">
-                            @if ($ticket->order && $ticket->order->event)
-                                {{ $ticket->order->event->location }}
-                            @endif
+                        </div>
+                    </div>
+
+                    <hr class="dashed-divider my-3">
+
+                    {{-- QR Code --}}
+                    <div class="text-center py-4">
+                        <div class="text-gray-400 text-xs uppercase tracking-widest mb-3">Scan untuk Verifikasi</div>
+                        <div class="inline-block p-3 border-2 border-dashed border-amber-300 rounded-xl bg-white">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data={{ urlencode($ticket->code) }}&bgcolor=ffffff&color=1f2937&margin=4"
+                                 alt="QR Pesanan" class="w-40 h-40 mx-auto">
+                        </div>
+
+                        {{-- Barcode sim --}}
+                        <div class="flex items-end justify-center gap-px mt-4" style="height:48px">
+                            @foreach([2,3,1,2,4,1,3,2,1,3,2,4,1,2,3,1,4,2,3,1,2,3,2,4,1,3,2,1,3,2,4] as $i => $w)
+                            <div style="width:{{ $w }}px; height:{{ 28 + ($i % 3) * 7 }}px; background:#1f2937; border-radius:1px;"></div>
+                            @endforeach
+                        </div>
+                        <div class="receipt-font text-[10px] text-gray-500 tracking-[0.25em] mt-1">
+                            {{ implode(' ', str_split($ticket->code, 4)) }}
+                        </div>
+                    </div>
+
+                    <hr class="dashed-divider my-3">
+
+                    {{-- Footer --}}
+                    <div class="text-center py-3">
+                        <p class="text-gray-400 text-xs leading-5">
+                            Tunjukkan struk ini kepada penjual<br>saat mengambil pesanan Anda 🥐
                         </p>
+                        <div class="text-2xl mt-2">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-300 text-[10px] mt-1 tracking-widest uppercase">Terima kasih sudah memesan!</p>
                     </div>
-                    
-                    <div class="flex space-x-2">
-                        <a href="{{ route('tickets.download', $ticket) }}" class="px-4 py-2 bg-pink-600 text-white rounded-md hover:bg-pink-700">
-                            Download PDF
-                        </a>
-                        <a href="{{ route('tickets.index') }}" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">
-                            Back to List
-                        </a>
-                    </div>
+
                 </div>
-                
-                <!-- Ticket Info -->
-                <div class="mb-8 md:grid md:grid-cols-2 gap-6">
-                    <div class="bg-gray-50 p-6 rounded-lg">
-                        <h4 class="text-lg font-semibold mb-4 text-gray-800">Ticket Information</h4>
-                        
-                        <div class="border-t border-gray-200 pt-4">
-                            <div class="grid grid-cols-3 mb-4">
-                                <div class="col-span-1 text-gray-600 font-medium">Ticket Code</div>
-                                <div class="col-span-2 font-semibold">{{ $ticket->code }}</div>
-                            </div>
-                            
-                            <div class="grid grid-cols-3 mb-4">
-                                <div class="col-span-1 text-gray-600 font-medium">Status</div>
-                                <div class="col-span-2">
-                                    @if ($ticket->is_used)
-                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm">Used</span>
-                                    @elseif ($ticket->event_date && $ticket->event_date < now())
-                                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm">Expired</span>
-                                    @else
-                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">Active</span>
-                                    @endif
-                                </div>
-                            </div>
-                            
-                            @if ($ticket->is_used && $ticket->used_at)
-                            <div class="grid grid-cols-3 mb-4">
-                                <div class="col-span-1 text-gray-600 font-medium">Used On</div>
-                                <div class="col-span-2">{{ $ticket->used_at->format('j F Y, H:i') }}</div>
-                            </div>
-                            @endif
-                            
-                            <div class="grid grid-cols-3 mb-4">
-                                <div class="col-span-1 text-gray-600 font-medium">Event Date</div>
-                                <div class="col-span-2">
-                                    @if ($ticket->event_date)
-                                        {{ $ticket->event_date->format('j F Y, H:i') }}
-                                    @else
-                                        N/A
-                                    @endif
-                                </div>
-                            </div>
-                            
-                            <div class="grid grid-cols-3 mb-4">
-                                <div class="col-span-1 text-gray-600 font-medium">Purchased On</div>
-                                <div class="col-span-2">{{ $ticket->created_at->format('j F Y, H:i') }}</div>
-                            </div>
-                        </div>
+
+                {{-- Perforated bottom --}}
+                <div class="relative mx-4">
+                    <div class="flex justify-between">
+                        @for($i = 0; $i < 22; $i++)
+                        <div class="w-3 h-3 bg-gray-100 rounded-full -mt-1.5 -mb-1.5 relative z-10"></div>
+                        @endfor
                     </div>
-                    
-                    <div class="bg-gray-50 p-6 rounded-lg mt-6 md:mt-0">
-                        <h4 class="text-lg font-semibold mb-4 text-gray-800">Ticket Code</h4>
-                        
-                        <div class="text-center p-4 bg-white rounded-lg border border-gray-200 mb-4">
-                            <div class="flex flex-col items-center">
-                                <div class="bg-white p-2 border border-gray-200 rounded-lg mb-2">
-                                    <div class="text-2xl font-mono tracking-wider py-4 px-6">{{ $ticket->code }}</div>
-                                </div>
-                                <p class="text-sm text-gray-600 mt-2">Show this code at the event</p>
-                            </div>
-                        </div>
-                        
-                        <div class="text-center">
-                            <p class="text-xs text-gray-500">
-                                This ticket is for personal use only and cannot be transferred.
-                                Please bring a valid ID to the event.
-                            </p>
-                        </div>
-                    </div>
+                    <hr class="dashed-divider" style="margin-top:-6px; margin-bottom:-6px;">
                 </div>
-                
-                <!-- Event Details -->
-                @if ($ticket->order && $ticket->order->event)
-                <div class="bg-gray-50 p-6 rounded-lg">
-                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Event Details</h4>
-                    
-                    <div class="border-t border-gray-200 pt-4">
-                        <div class="grid grid-cols-3 mb-4">
-                            <div class="col-span-1 text-gray-600 font-medium">Organizer</div>
-                            <div class="col-span-2">{{ $ticket->order->event->user ? $ticket->order->event->user->name : 'Unknown' }}</div>
-                        </div>
-                        
-                        <div class="grid grid-cols-3 mb-4">
-                            <div class="col-span-1 text-gray-600 font-medium">Location</div>
-                            <div class="col-span-2">{{ $ticket->order->event->location }}</div>
-                        </div>
-                        
-                        <div class="grid grid-cols-3 mb-4">
-                            <div class="col-span-1 text-gray-600 font-medium">Date & Time</div>
-                            <div class="col-span-2">{{ $ticket->order->event->date->format('j F Y, H:i') }}</div>
-                        </div>
-                        
-                        <div class="grid grid-cols-3">
-                            <div class="col-span-1 text-gray-600 font-medium">Description</div>
-                            <div class="col-span-2">{{ $ticket->order->event->description }}</div>
-                        </div>
-                    </div>
+
+                {{-- Action Buttons --}}
+                <div class="bg-gray-50 px-6 py-5 flex flex-col sm:flex-row gap-3 justify-center items-center rounded-b-2xl no-print">
+                    <button onclick="window.print();"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white border-2 border-amber-400 text-amber-700 font-semibold text-sm rounded-xl hover:bg-amber-50 transition-all shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0H7v3h6V4zm0 8H7v4h6v-4z" clip-rule="evenodd" />
+                        </svg>
+                        Cetak Struk
+                    </button>
+                    <a href="{{ route('tickets.hub') }}"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold text-sm rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        Pesanan & Pembayaran
+                    </a>
                 </div>
-                @endif
+
             </div>
         </div>
     </div>
-</x-app-layout> 
+</x-app-layout>

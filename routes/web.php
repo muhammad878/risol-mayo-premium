@@ -37,6 +37,10 @@ Route::get('/checkout', [FrontendController::class, 'checkout'])->name('checkout
 Route::get('/checkout/success', [FrontendController::class, 'checkoutSuccess'])->name('checkout.success');
 Route::post('/checkout/process', [CartController::class, 'processOrder'])->name('checkout.process');
 
+// Midtrans Routes
+Route::post('/midtrans/snap-token', [App\Http\Controllers\MidtransController::class, 'getSnapToken'])->name('midtrans.snap-token');
+Route::post('/midtrans/notification', [App\Http\Controllers\MidtransController::class, 'notification'])->name('midtrans.notification');
+
 // Cart Routes
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
@@ -86,6 +90,8 @@ Route::middleware(['auth:sanctum', 'verified', 'role:admin'])->prefix('admin')->
     
     // Reports
     Route::get('/reports/transactions', [App\Http\Controllers\Admin\ReportController::class, 'transactions'])->name('reports.transactions');
+    Route::get('/reports/transactions/{order}/detail', [App\Http\Controllers\Admin\ReportController::class, 'orderDetail'])->name('reports.order-detail');
+    Route::patch('/reports/transactions/{order}/payment-status', [App\Http\Controllers\Admin\ReportController::class, 'updatePaymentStatus'])->name('reports.update-payment');
     Route::get('/reports/export', [App\Http\Controllers\Admin\ReportController::class, 'export'])->name('reports.export');
 });
 

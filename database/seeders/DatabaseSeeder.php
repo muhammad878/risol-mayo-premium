@@ -55,12 +55,12 @@ class DatabaseSeeder extends Seeder
         // Set up image directories
         $this->call(ImageDirectoriesSeeder::class);
 
-        // Seed categories
+        // Seed varian rasa risol
         $this->call(CategorySeeder::class);
 
-        // Seed concerts/events
+        // Seed menu risol & tiket
         $this->call([
-            EventSeeder::class,
+            RisolMenuSeeder::class,
             TicketSeeder::class,
         ]);
     }

@@ -1,57 +1,57 @@
 @extends('layouts.organizer')
 
 @section('header')
-    Manajemen Tiket
+    Kelola Paket
 @endsection
 
 @section('content')
     <div class="max-w-7xl mx-auto">
         <div class="mb-6 flex justify-between items-center">
             <div>
-                <h1 class="text-2xl font-semibold text-gray-900">Tiket Event: {{ $event->name }}</h1>
-                <p class="mt-1 text-sm text-gray-500">Kelola berbagai jenis tiket untuk event Anda</p>
+                <h1 class="text-2xl font-semibold text-gray-900">Paket Menu: {{ $event->name }}</h1>
+                <p class="mt-1 text-sm text-gray-500">Kelola berbagai varian paket untuk menu ini</p>
             </div>
             <a href="{{ route('organizer.events.show', $event->id) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg class="-ml-1 mr-2 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
-                Kembali ke Detail Event
+                Kembali ke Detail Menu
             </a>
         </div>
         
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg mb-6">
             <div class="p-6">
-                <h2 class="text-lg font-medium text-gray-900 mb-4">Informasi Event</h2>
+                <h2 class="text-lg font-medium text-gray-900 mb-4">Informasi Menu</h2>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
                     <div>
-                        <span class="block text-gray-500">Tanggal Event</span>
+                        <span class="block text-gray-500">Tanggal Tersedia</span>
                         <span class="font-medium">{{ $event->event_date ? $event->event_date->format('d M Y - H:i') : 'N/A' }}</span>
                     </div>
                     <div>
-                        <span class="block text-gray-500">Lokasi</span>
+                        <span class="block text-gray-500">Lokasi Produksi</span>
                         <span class="font-medium">{{ $event->location }}</span>
                     </div>
                     <div>
-                        <span class="block text-gray-500">Tiket Dasar</span>
+                        <span class="block text-gray-500">Harga Dasar</span>
                         <span class="font-medium">Rp{{ number_format($event->ticket_price, 0, ',', '.') }}</span>
                     </div>
                     <div>
                         <span class="block text-gray-500">Total Kuota</span>
-                        <span class="font-medium">{{ $event->ticket_quantity }} tiket</span>
+                        <span class="font-medium">{{ $event->ticket_quantity }} pcs</span>
                     </div>
                 </div>
             </div>
         </div>
         
-        <!-- Kategori Tiket -->
+        <!-- Varian Paket -->
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg mb-6">
             <div class="flex justify-between items-center p-6 border-b border-gray-200">
-                <h2 class="text-lg font-medium text-gray-900">Kategori Tiket</h2>
+                <h2 class="text-lg font-medium text-gray-900">Varian Paket</h2>
                 <button type="button" onclick="openModal()" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                     <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                     </svg>
-                    Tambah Kategori Tiket
+                    Tambah Varian Paket
                 </button>
             </div>
             
@@ -89,7 +89,7 @@
                                                 <form method="POST" action="{{ route('organizer.tickets.destroy', ['event' => $event->id, 'ticket' => $ticket->id]) }}" class="inline-block">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menghapus tiket ini?')" class="text-red-600 hover:text-red-900">Hapus</button>
+                                                    <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menghapus paket ini?')" class="text-red-600 hover:text-red-900">Hapus</button>
                                                 </form>
                                             @endif
                                         </td>
@@ -103,10 +103,10 @@
                         <svg class="mx-auto h-12 w-12 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
                         </svg>
-                        <h3 class="mt-2 text-sm font-medium text-gray-900">Belum ada kategori tiket</h3>
-                        <p class="mt-1 text-sm text-gray-500">Mulai dengan menambahkan kategori tiket untuk event Anda.</p>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">Belum ada varian paket</h3>
+                        <p class="mt-1 text-sm text-gray-500">Mulai dengan menambahkan varian paket untuk menu ini.</p>
                         <div class="mt-6">
-                            <p class="text-sm text-gray-500">Contoh kategori tiket: VIP, Regular, Early Bird, dll.</p>
+                            <p class="text-sm text-gray-500">Contoh: Paket 5 pcs, Paket 10 pcs, Paket Borongan, dll.</p>
                         </div>
                     </div>
                 @endif
@@ -126,7 +126,7 @@
                         <div class="sm:flex sm:items-start">
                             <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
                                 <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
-                                    Tambah Kategori Tiket
+                                    Tambah Varian Paket
                                 </h3>
                                 <div class="mt-4 space-y-4">
                                     <div>
@@ -134,13 +134,13 @@
                                         <input type="text" name="name" id="name" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                                     </div>
                                     <div>
-                                        <label for="type" class="block text-sm font-medium text-gray-700">Tipe Tiket</label>
+                                        <label for="type" class="block text-sm font-medium text-gray-700">Tipe Paket</label>
                                         <select name="type" id="type" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                                            <option value="regular">Regular</option>
-                                            <option value="vip">VIP</option>
-                                            <option value="early_bird">Early Bird</option>
-                                            <option value="student">Student</option>
-                                            <option value="other">Other</option>
+                                            <option value="regular">Reguler</option>
+                                            <option value="vip">Premium</option>
+                                            <option value="early_bird">Promo</option>
+                                            <option value="student">Hemat</option>
+                                            <option value="other">Lainnya</option>
                                         </select>
                                     </div>
                                     <div>
@@ -148,7 +148,7 @@
                                         <input type="number" name="price" id="price" min="0" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                                     </div>
                                     <div>
-                                        <label for="quantity" class="block text-sm font-medium text-gray-700">Jumlah Tiket</label>
+                                        <label for="quantity" class="block text-sm font-medium text-gray-700">Stok Paket</label>
                                         <input type="number" name="quantity" id="quantity" min="1" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                                     </div>
                                 </div>
@@ -167,10 +167,10 @@
             </div>
         </div>
         
-        <!-- Tips Penjualan Tiket -->
+        <!-- Tips Penjualan -->
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
             <div class="p-6">
-                <h2 class="text-lg font-medium text-gray-900 mb-4">Tips Penjualan Tiket</h2>
+                <h2 class="text-lg font-medium text-gray-900 mb-4">Tips Penjualan Risol</h2>
                 <div class="bg-blue-50 p-4 rounded-md">
                     <div class="flex">
                         <div class="flex-shrink-0">
@@ -179,13 +179,13 @@
                             </svg>
                         </div>
                         <div class="ml-3">
-                            <h3 class="text-sm font-medium text-blue-800">Maksimalkan penjualan tiket Anda!</h3>
+                            <h3 class="text-sm font-medium text-blue-800">Maksimalkan penjualan risol Anda!</h3>
                             <div class="mt-2 text-sm text-blue-700">
                                 <ul class="list-disc pl-5 space-y-1">
-                                    <li>Buat beberapa kategori tiket dengan harga berbeda (Early Bird, Regular, VIP)</li>
-                                    <li>Tetapkan batas waktu pembelian untuk setiap kategori tiket</li>
-                                    <li>Tawarkan manfaat tambahan untuk tiket premium</li>
-                                    <li>Promosikan event Anda di media sosial dengan link pembelian tiket</li>
+                                    <li>Buat beberapa varian paket dengan harga berbeda (5 pcs, 10 pcs, borongan)</li>
+                                    <li>Tetapkan stok harian agar pesanan tidak kelebihan kapasitas dapur</li>
+                                    <li>Tawarkan paket hemat untuk pembelian dalam jumlah banyak</li>
+                                    <li>Promosikan menu di media sosial dengan link pemesanan online</li>
                                 </ul>
                             </div>
                         </div>

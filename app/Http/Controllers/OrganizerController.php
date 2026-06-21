@@ -178,7 +178,7 @@ class OrganizerController extends Controller
                 
             } catch (\Exception $e) {
                 Log::error('Error uploading image: ' . $e->getMessage());
-                return back()->with('error', 'Gagal mengunggah gambar poster: ' . $e->getMessage())->withInput();
+                return back()->with('error', 'Gagal mengunggah foto menu: ' . $e->getMessage())->withInput();
             }
         }
         
@@ -219,7 +219,7 @@ class OrganizerController extends Controller
                 
             } catch (\Exception $e) {
                 Log::error('Error uploading venue image: ' . $e->getMessage());
-                return back()->with('error', 'Gagal mengunggah gambar venue: ' . $e->getMessage())->withInput();
+                return back()->with('error', 'Gagal mengunggah foto lokasi: ' . $e->getMessage())->withInput();
             }
         }
         
@@ -234,10 +234,10 @@ class OrganizerController extends Controller
             ]);
             
             return redirect()->route('organizer.events.index')
-                ->with('success', 'Event berhasil dibuat dan sedang menunggu persetujuan admin.');
+                ->with('success', 'Menu berhasil dibuat dan sedang menunggu persetujuan admin.');
         } catch (\Exception $e) {
             Log::error('Error saving event: ' . $e->getMessage());
-            return back()->with('error', 'Gagal menyimpan event: ' . $e->getMessage())->withInput();
+            return back()->with('error', 'Gagal menyimpan menu: ' . $e->getMessage())->withInput();
         }
     }
     
@@ -249,8 +249,17 @@ class OrganizerController extends Controller
         $event = Event::where('id', $id)
             ->where('user_id', Auth::id())
             ->firstOrFail();
-            
-        return view('organizer.events.show', compact('event'));
+
+        $tickets = Ticket::where('event_id', $event->id)->get();
+        $ticketsSold = (int) $tickets->sum('sold');
+
+        $revenue = (float) Order::join('order_items', 'orders.id', '=', 'order_items.order_id')
+            ->join('tickets', 'order_items.ticket_id', '=', 'tickets.id')
+            ->where('tickets.event_id', $event->id)
+            ->where('orders.payment_status', 'paid')
+            ->sum('orders.total_amount');
+
+        return view('organizer.events.show', compact('event', 'tickets', 'ticketsSold', 'revenue'));
     }
     
     /**
@@ -442,7 +451,7 @@ class OrganizerController extends Controller
                 $significantChanges = true;
             } catch (\Exception $e) {
                 Log::error('Error uploading updated venue image: ' . $e->getMessage());
-                return back()->with('error', 'Gagal mengunggah gambar venue: ' . $e->getMessage())->withInput();
+                return back()->with('error', 'Gagal mengunggah foto lokasi: ' . $e->getMessage())->withInput();
             }
         }
         
@@ -460,7 +469,7 @@ class OrganizerController extends Controller
             ]);
             
             return redirect()->route('organizer.events.index')
-                ->with('info', 'Event berhasil diperbarui dan sedang menunggu persetujuan ulang dari admin karena perubahan signifikan.');
+                ->with('info', 'Menu berhasil diperbarui dan sedang menunggu persetujuan ulang dari admin karena perubahan signifikan.');
         }
         
         $event->save();
@@ -473,7 +482,7 @@ class OrganizerController extends Controller
         ]);
         
         return redirect()->route('organizer.events.index')
-            ->with('success', 'Event berhasil diperbarui.');
+            ->with('success', 'Menu berhasil diperbarui.');
     }
     
     /**
@@ -488,7 +497,7 @@ class OrganizerController extends Controller
         $event->delete();
         
         return redirect()->route('organizer.events.index')
-            ->with('success', 'Event berhasil dihapus.');
+            ->with('success', 'Menu berhasil dihapus.');
     }
     
     /**
@@ -532,7 +541,7 @@ class OrganizerController extends Controller
         $ticket->save();
         
         return redirect()->route('organizer.tickets.index', $event->id)
-            ->with('success', 'Kategori tiket berhasil ditambahkan.');
+            ->with('success', 'Varian paket berhasil ditambahkan.');
     }
     
     /**
@@ -582,7 +591,7 @@ class OrganizerController extends Controller
         $ticket->save();
         
         return redirect()->route('organizer.tickets.index', $event->id)
-            ->with('success', 'Kategori tiket berhasil diperbarui.');
+            ->with('success', 'Varian paket berhasil diperbarui.');
     }
     
     /**
@@ -601,13 +610,13 @@ class OrganizerController extends Controller
         // Check if ticket has been sold
         if ($ticket->sold > 0) {
             return redirect()->route('organizer.tickets.index', $event->id)
-                ->with('error', 'Tidak dapat menghapus kategori tiket yang sudah terjual.');
+                ->with('error', 'Tidak dapat menghapus varian paket yang sudah terjual.');
         }
         
         $ticket->delete();
         
         return redirect()->route('organizer.tickets.index', $event->id)
-            ->with('success', 'Kategori tiket berhasil dihapus.');
+            ->with('success', 'Varian paket berhasil dihapus.');
     }
     
     /**
@@ -637,14 +646,63 @@ class OrganizerController extends Controller
         $order = Order::with(['items.ticket', 'user', 'event'])
                     ->findOrFail($id);
         
-        // Check if order belongs to one of the organizer's events
         if ($order->event->user_id !== $user->id) {
-            return redirect()->route('orders')->with('error', 'You are not authorized to view this order.');
+            if (request()->expectsJson()) {
+                return response()->json(['error' => 'Unauthorized'], 403);
+            }
+            return redirect()->route('organizer.orders')->with('error', 'Anda tidak berhak melihat pesanan ini.');
+        }
+
+        $delivery = self::parseDeliveryNotes($order->notes);
+
+        if (request()->expectsJson()) {
+            $tickets = $order->items->map(function ($item) {
+                return [
+                    'name' => $item->ticket->ticket_type ?? 'Paket',
+                    'type' => $item->ticket->ticket_type ?? 'Paket',
+                    'price' => $item->price,
+                    'pivot' => [
+                        'quantity' => $item->quantity,
+                        'subtotal' => $item->subtotal ?? ($item->price * $item->quantity),
+                    ],
+                ];
+            });
+
+            return response()->json([
+                'order' => $order,
+                'event' => ['name' => $order->event->title ?? '-'],
+                'buyer' => [
+                    'name' => $delivery['buyer_name'] ?? ($order->user->name ?? '-'),
+                    'phone' => $delivery['buyer_phone'] ?? '-',
+                    'address' => $delivery['delivery_address'] ?? '-',
+                    'address_notes' => $delivery['address_notes'] ?? '',
+                    'maps_link' => $delivery['maps_link'] ?? '',
+                ],
+                'tickets' => $tickets,
+            ]);
         }
         
         return view('organizer.orders.show', [
-            'order' => $order
+            'order' => $order,
+            'delivery' => $delivery,
         ]);
+    }
+
+    /**
+     * Parse delivery data from order notes JSON.
+     */
+    public static function parseDeliveryNotes(?string $notes): array
+    {
+        if (empty($notes)) {
+            return [];
+        }
+
+        $decoded = json_decode($notes, true);
+        if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+            return $decoded;
+        }
+
+        return ['delivery_address' => $notes];
     }
     
     /**

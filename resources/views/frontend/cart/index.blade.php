@@ -97,17 +97,13 @@
                                 <span class="text-gray-800 font-medium">Rp {{ number_format($total, 0, ',', '.') }}</span>
                             </div>
                             <div class="flex justify-between">
-                                <span class="text-gray-600">Tax (11%)</span>
-                                <span class="text-gray-800 font-medium">Rp {{ number_format($total * 0.11, 0, ',', '.') }}</span>
-                            </div>
-                            <div class="flex justify-between">
                                 <span class="text-gray-600">Service Fee</span>
-                                <span class="text-gray-800 font-medium">Rp 50.000</span>
+                                <span class="text-gray-800 font-medium">Rp 5.000</span>
                             </div>
                             <div class="border-t border-gray-200 pt-3 mt-3">
                                 <div class="flex justify-between font-bold">
                                     <span class="text-gray-800">Total</span>
-                                    <span class="text-gradient text-xl">Rp {{ number_format($total + ($total * 0.11) + 50000, 0, ',', '.') }}</span>
+                                    <span class="text-gradient text-xl">Rp {{ number_format($total + 5000, 0, ',', '.') }}</span>
                                 </div>
                             </div>
                         </div>

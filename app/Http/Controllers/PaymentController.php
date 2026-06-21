@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\ETicket;
 use App\Models\Order;
-use App\Models\Ticket;
-use App\Models\OrderItem;
 use App\Models\Payment;
+use App\Http\Controllers\OrganizerController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -138,55 +137,33 @@ class PaymentController extends Controller
     public function history()
     {
         try {
-            // Log the method call for debugging
-            \Illuminate\Support\Facades\Log::info('PaymentController@history called by user: ' . Auth::id());
-            
-            // Get orders with items and tickets
             $orders = Order::where('user_id', Auth::id())
-                ->with(['items.ticket', 'items.ticket.event', 'items.event', 'eTickets', 'payment'])
+                ->with(['items.ticket', 'event', 'payment'])
                 ->orderBy('created_at', 'desc')
                 ->get();
 
-            // Get all e-tickets for the current user
-            $allTickets = ETicket::where('user_id', Auth::id())
-                ->get();
+            $orders->each(function ($order) {
+                $order->delivery = OrganizerController::parseDeliveryNotes($order->notes);
+            });
 
-            // Calculate ticket statistics
-            $ticketsCount = $allTickets->count();
-            $activeTicketsCount = $allTickets->where('status', 'active')->where('is_used', 0)->count();
-            $usedTicketsCount = $allTickets->where(function($query) {
-                return $query->status == 'used' || $query->is_used == 1;
-            })->count();
-            $expiredTicketsCount = $allTickets->where('status', 'expired')->count();
+            $ordersCount = $orders->count();
+            $pendingCount = $orders->where('payment_status', 'pending')->count()
+                + $orders->where('payment_status', 'processing')->count();
+            $paidCount = $orders->where('payment_status', 'paid')->count();
 
-            // Debug info
-            \Illuminate\Support\Facades\Log::info('Payment history data loaded successfully', [
-                'orders_count' => $orders->count(),
-                'tickets_count' => $ticketsCount
-            ]);
-
-            // Return the view with the data
             return view('frontend.payment.history', compact(
                 'orders',
-                'allTickets',
-                'ticketsCount', 
-                'activeTicketsCount',
-                'usedTicketsCount',
-                'expiredTicketsCount'
+                'ordersCount',
+                'pendingCount',
+                'paidCount'
             ));
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Error in payment history: ' . $e->getMessage(), [
-                'exception' => $e
-            ]);
-            
             return view('frontend.payment.history', [
-                'error' => 'Terjadi kesalahan saat menampilkan riwayat pembayaran: ' . $e->getMessage(),
+                'error' => 'Terjadi kesalahan: ' . $e->getMessage(),
                 'orders' => collect(),
-                'allTickets' => collect(),
-                'ticketsCount' => 0,
-                'activeTicketsCount' => 0,
-                'usedTicketsCount' => 0,
-                'expiredTicketsCount' => 0
+                'ordersCount' => 0,
+                'pendingCount' => 0,
+                'paidCount' => 0,
             ]);
         }
     }

@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Kategori Konser - KonserKUY')
+@section('title', 'Varian Rasa - Risol Mayo Premium')
 
 @section('content')
 <div class="bg-slate-50">
@@ -25,8 +25,8 @@
             </div>
         </div>
         <div class="container mx-auto px-4 py-16 relative">
-            <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-fade-in-up">Kategori Konser</h1>
-            <p class="text-xl opacity-90 animate-fade-in-up">Temukan konser berdasarkan kategori yang Anda minati</p>
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-fade-in-up">Varian Rasa</h1>
+            <p class="text-xl opacity-90 animate-fade-in-up">Temukan menu risol berdasarkan varian rasa favorit Anda</p>
         </div>
     </div>
 
@@ -40,12 +40,10 @@
                         @php
                             // Category specific icons
                             $iconMap = [
-                                'K-Pop' => '<path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />',
-                                'Pop' => '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" />',
-                                'Koplo' => '<path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />',
-                                'Indie' => '<path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />',
-                                'Classical' => '<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />',
-                                'Festival' => '<path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100-2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd" />',
+                                'Risol Mayo' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />',
+                                'Risol Spicy' => '<path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />',
+                                'Mentai' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />',
+                                'Risol Rumput Laut' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />',
                             ];
 
                             // Default icons for categories that don't have a specific icon
@@ -64,14 +62,14 @@
                             $icon = isset($iconMap[$category->name]) ? $iconMap[$category->name] : $defaultIcons['music'];
                         @endphp
                         
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             {!! $icon !!}
                         </svg>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-800 mb-2 group-hover:text-primary-600 transition">{{ $category->name }}</h3>
-                    <p class="text-slate-600 mb-2">{{ $category->event_count }} Konser</p>
+                    <p class="text-slate-600 mb-2">{{ $category->event_count }} Menu</p>
                     <div class="mt-4 inline-flex items-center text-primary-600 group-hover:text-primary-800">
-                        <span class="text-sm font-medium">Lihat Konser</span>
+                        <span class="text-sm font-medium">Lihat Menu</span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                         </svg>
@@ -86,10 +84,10 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Belum ada kategori</h3>
-                        <p class="text-gray-500 mb-6">Kembali lagi nanti untuk melihat kategori konser.</p>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Belum ada varian rasa</h3>
+                        <p class="text-gray-500 mb-6">Kembali lagi nanti untuk melihat varian risol terbaru.</p>
                         <a href="{{ route('events') }}" class="inline-flex items-center px-5 py-2.5 bg-gradient-primary text-white font-medium rounded-full transition-all hover:shadow-lg">
-                            Lihat Semua Konser
+                            Lihat Semua Menu
                         </a>
                     </div>
                 </div>
@@ -99,38 +97,29 @@
         <!-- Statistics Section -->
         @if(isset($categories) && count($categories) > 0)
         <div class="mt-16 bg-white rounded-2xl shadow-xl p-8 md:p-10 hover-lift">
-            <h2 class="text-3xl font-bold text-gradient mb-8 text-center">Statistik Kategori Konser</h2>
+            <h2 class="text-3xl font-bold text-gradient mb-8 text-center">Statistik Varian Rasa</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
                 <div class="p-4">
                     <div class="text-4xl font-bold text-gradient mb-2">{{ count($categories) }}</div>
-                    <p class="text-slate-600">Kategori Konser</p>
+                    <p class="text-slate-600">Varian Rasa</p>
                 </div>
                 <div class="p-4">
                     <div class="text-4xl font-bold text-gradient mb-2">
-                        @php
-                            $totalEvents = $categories->sum('event_count');
-                            echo $totalEvents;
-                        @endphp
+                        {{ $categories->sum('event_count') }}
                     </div>
-                    <p class="text-slate-600">Total Konser</p>
+                    <p class="text-slate-600">Total Menu</p>
                 </div>
                 <div class="p-4">
                     <div class="text-4xl font-bold text-gradient mb-2">
-                        @php
-                            $maxEvents = $categories->max('event_count');
-                            echo $maxEvents;
-                        @endphp
+                        {{ $categories->max('event_count') }}
                     </div>
-                    <p class="text-slate-600">Konser Terbanyak</p>
+                    <p class="text-slate-600">Menu Terbanyak</p>
                 </div>
                 <div class="p-4">
                     <div class="text-4xl font-bold text-gradient mb-2">
-                        @php
-                            // Get count of upcoming events - we'll use a placeholder here
-                            echo rand(5, 30);
-                        @endphp
+                        {{ $activeMenuCount ?? $categories->sum('event_count') }}
                     </div>
-                    <p class="text-slate-600">Upcoming Konser</p>
+                    <p class="text-slate-600">Menu Tersedia</p>
                 </div>
             </div>
         </div>
@@ -139,7 +128,7 @@
         <!-- Featured Categories (top 2 by event count) -->
         @if(isset($categories) && count($categories) > 1)
         <div class="mt-16">
-            <h2 class="text-3xl font-bold text-gradient mb-8">Kategori Terpopuler</h2>
+            <h2 class="text-3xl font-bold text-gradient mb-8">Varian Terpopuler</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 @php
                     $topCategories = $categories->sortByDesc('event_count')->take(2);
@@ -166,11 +155,11 @@
                     </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 bg-primary-50 text-primary-600 text-sm font-medium rounded-full">{{ $category->event_count }} Konser</span>
+                            <span class="px-3 py-1 bg-primary-50 text-primary-600 text-sm font-medium rounded-full">{{ $category->event_count }} Menu</span>
                         </div>
-                        <p class="text-slate-600 mb-4">Berbagai konser {{ $category->name }} dari artis terkenal hingga pendatang baru.</p>
+                        <p class="text-slate-600 mb-4">Berbagai menu {{ $category->name }} dengan cita rasa premium — gurih, renyah, dan mengenyangkan.</p>
                         <a href="{{ route('categories.show', $category->slug) }}" class="inline-flex items-center font-medium text-primary-600 hover:text-primary-700">
-                            <span>Jelajahi Kategori</span>
+                            <span>Jelajahi Varian</span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                             </svg>

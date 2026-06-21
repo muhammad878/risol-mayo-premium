@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', $category->name . ' - Kategori Konser - KonserKUY')
+@section('title', $category->name . ' - Varian Rasa - Risol Mayo Premium')
 
 @section('content')
 <div class="bg-slate-50">
@@ -31,20 +31,20 @@
                         <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
                 </a>
-                <span class="text-white/80 text-sm">Kategori</span>
+                <span class="text-white/80 text-sm">Varian Rasa</span>
             </div>
             <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-fade-in-up">{{ $category->name }}</h1>
             <p class="text-xl opacity-90 animate-fade-in-up">{{ $category->description }}</p>
             
             <div class="flex gap-4 mt-6">
                 <div class="bg-white/20 px-3 py-2 rounded-lg backdrop-blur-sm text-sm">
-                    <span class="font-semibold">{{ $events->total() }}</span> Events
+                    <span class="font-semibold">{{ $events->total() }}</span> Menu
                 </div>
                 <div class="bg-white/20 px-3 py-2 rounded-lg backdrop-blur-sm text-sm">
-                    <span class="font-semibold">{{ rand(5, 15) }}</span> Venues
+                    <span class="font-semibold">Premium</span> Kualitas
                 </div>
                 <div class="bg-white/20 px-3 py-2 rounded-lg backdrop-blur-sm text-sm">
-                    <span class="font-semibold">{{ rand(10, 40) }}K</span> Attendees
+                    <span class="font-semibold">Fresh</span> Setiap Hari
                 </div>
             </div>
         </div>
@@ -69,8 +69,8 @@
                     </div>
                     <div class="md:w-2/3">
                         <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-2xl font-bold text-gradient">{{ $category->name }} Highlight Event</h3>
-                            <div class="px-4 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-medium">Upcoming</div>
+                            <h3 class="text-2xl font-bold text-gradient">Menu {{ $category->name }} Unggulan</h3>
+                            <div class="px-4 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-medium">Tersedia</div>
                         </div>
                         <div class="flex items-center text-sm text-slate-600 mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-600 mr-2" viewBox="0 0 20 20" fill="currentColor">
@@ -107,7 +107,7 @@
     <!-- Events Listing -->
     <div class="container mx-auto px-4 py-8">
         <div class="flex justify-between items-center mb-8">
-            <h2 class="text-2xl font-bold text-gradient">{{ $events->total() }} {{ $category->name }} Konser</h2>
+            <h2 class="text-2xl font-bold text-gradient">{{ $events->total() }} Menu {{ $category->name }}</h2>
             <div class="flex gap-2">
                 <button class="px-3 py-2 bg-white text-primary-600 rounded-lg font-medium hover:bg-primary-50 transition-colors border border-gray-200 shadow-sm flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
@@ -175,10 +175,10 @@
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
                     </svg>
                 </div>
-                <h3 class="text-2xl font-bold text-slate-800 mb-3">Tidak ada konser {{ $category->name }} saat ini</h3>
-                <p class="text-slate-600 mb-6 max-w-md mx-auto">Kami belum memiliki konser untuk kategori ini. Silakan cek kategori lain atau kembali lagi nanti.</p>
+                <h3 class="text-2xl font-bold text-slate-800 mb-3">Belum ada menu {{ $category->name }} saat ini</h3>
+                <p class="text-slate-600 mb-6 max-w-md mx-auto">Menu untuk varian ini belum tersedia. Silakan cek varian lain atau kembali lagi nanti.</p>
                 <a href="{{ route('events') }}" class="btn-gradient text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all inline-flex items-center justify-center">
-                    <span>Lihat Semua Konser</span>
+                    <span>Lihat Semua Menu</span>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                     </svg>
@@ -188,7 +188,7 @@
         
         <!-- Related Artists Section -->
         <div class="mt-16">
-            <h2 class="text-2xl font-bold text-gradient mb-8">Top {{ $category->name }} Artists</h2>
+            <h2 class="text-2xl font-bold text-gradient mb-8">Paket {{ $category->name }} Populer</h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 <!-- Artist 1 -->
                 <div class="text-center">
@@ -196,7 +196,7 @@
                         <img src="https://randomuser.me/api/portraits/men/{{ rand(1, 99) }}.jpg" alt="Artist 1" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-semibold text-slate-800">Artist Name</h3>
-                    <p class="text-sm text-slate-500">{{ rand(5, 25) }} Events</p>
+                    <p class="text-sm text-slate-500">Paket 10 pcs</p>
                 </div>
                 
                 <!-- Artist 2 -->
@@ -205,7 +205,7 @@
                         <img src="https://randomuser.me/api/portraits/women/{{ rand(1, 99) }}.jpg" alt="Artist 2" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-semibold text-slate-800">Artist Name</h3>
-                    <p class="text-sm text-slate-500">{{ rand(5, 25) }} Events</p>
+                    <p class="text-sm text-slate-500">Paket 10 pcs</p>
                 </div>
                 
                 <!-- Artist 3 -->
@@ -214,7 +214,7 @@
                         <img src="https://randomuser.me/api/portraits/men/{{ rand(1, 99) }}.jpg" alt="Artist 3" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-semibold text-slate-800">Artist Name</h3>
-                    <p class="text-sm text-slate-500">{{ rand(5, 25) }} Events</p>
+                    <p class="text-sm text-slate-500">Paket 10 pcs</p>
                 </div>
                 
                 <!-- Artist 4 -->
@@ -223,7 +223,7 @@
                         <img src="https://randomuser.me/api/portraits/women/{{ rand(1, 99) }}.jpg" alt="Artist 4" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-semibold text-slate-800">Artist Name</h3>
-                    <p class="text-sm text-slate-500">{{ rand(5, 25) }} Events</p>
+                    <p class="text-sm text-slate-500">Paket 10 pcs</p>
                 </div>
                 
                 <!-- Artist 5 -->
@@ -232,7 +232,7 @@
                         <img src="https://randomuser.me/api/portraits/men/{{ rand(1, 99) }}.jpg" alt="Artist 5" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-semibold text-slate-800">Artist Name</h3>
-                    <p class="text-sm text-slate-500">{{ rand(5, 25) }} Events</p>
+                    <p class="text-sm text-slate-500">Paket 10 pcs</p>
                 </div>
                 
                 <!-- Artist 6 -->
@@ -241,7 +241,7 @@
                         <img src="https://randomuser.me/api/portraits/women/{{ rand(1, 99) }}.jpg" alt="Artist 6" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-semibold text-slate-800">Artist Name</h3>
-                    <p class="text-sm text-slate-500">{{ rand(5, 25) }} Events</p>
+                    <p class="text-sm text-slate-500">Paket 10 pcs</p>
                 </div>
             </div>
         </div>

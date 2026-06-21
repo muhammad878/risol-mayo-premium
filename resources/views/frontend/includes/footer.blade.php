@@ -4,13 +4,13 @@
             <!-- About Column -->
             <div>
                 <div class="flex items-center mb-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-primary-500 mr-3" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M9.665 8.717a1 1 0 0 1 0-1.498l3-2.5a1 1 0 0 1 1.67.744v5.074a1 1 0 0 1-1.67.744l-3-2.5zM6.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm0 0a3 3 0 0 0 0 6h.967c.176 0 .35-.046.504-.134a4.5 4.5 0 0 0 1.55-1.417.5.5 0 0 1 .67-.112l2.451 1.5c.72.44.72 1.5 0 1.94l-7.08 4.33A.5.5 0 0 1 5 19V5a.5.5 0 0 1 .73-.442L10 7.401A3.002 3.002 0 0 0 6.5 9z" clip-rule="evenodd" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-amber-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
-                    <h3 class="text-2xl font-bold text-gradient">KonserKUY</h3>
+                    <h3 class="text-2xl font-bold text-gradient">Risol Mayo Premium</h3>
                 </div>
                 <p class="text-slate-400 mb-6 text-sm leading-relaxed">
-                    Platform ticketing konser terbaik di Indonesia. Temukan dan beli tiket konser favoritmu dengan mudah, aman, dan terpercaya.
+                    Risol mayo premium gurih & renyah. Pesan online, antar cepat, rasa yang bikin ketagihan!
                 </p>
                 <div class="flex space-x-4">
                     <a href="#" class="bg-slate-800 hover:bg-primary-600 transition-colors w-10 h-10 rounded-full flex items-center justify-center">
@@ -50,28 +50,31 @@
                     </li>
                     <li>
                         <a href="{{ route('events') }}" class="text-slate-400 hover:text-primary-400 transition-colors text-sm flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                             </svg>
-                            Konser
+                            Menu Risol
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('categories') }}" class="text-slate-400 hover:text-primary-400 transition-colors text-sm flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 .683.343.683.683v3.367c0 .512-.171.683-.683.683H7.683c-.512 0-.683-.171-.683-.683V3.683C7 3.171 7.171 3 7.683 3z" />
                             </svg>
-                            Kategori
+                            Varian Rasa
                         </a>
                     </li>
+                    {{-- Menu Lokasi Jualan dinonaktifkan sementara
                     <li>
                         <a href="{{ route('venues') }}" class="text-slate-400 hover:text-primary-400 transition-colors text-sm flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
-                            Venue
+                            Lokasi Jualan
                         </a>
                     </li>
+                    --}}
                     <li>
                         <a href="{{ route('about') }}" class="text-slate-400 hover:text-primary-400 transition-colors text-sm flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-2" viewBox="0 0 20 20" fill="currentColor">
@@ -143,7 +146,7 @@
                         </div>
                         <div>
                             <p class="text-white text-sm font-medium mb-1">Alamat</p>
-                            <span class="text-slate-400 text-xs">Jl. Sudirman No.123, Jakarta Pusat</span>
+                            <span class="text-slate-400 text-xs">Ds. Rengging, RT 09/RW 02, Pecangaan, Jepara, Jawa Tengah</span>
                         </div>
                     </li>
                     <li class="flex items-start">
@@ -154,7 +157,7 @@
                         </div>
                         <div>
                             <p class="text-white text-sm font-medium mb-1">Email</p>
-                            <span class="text-slate-400 text-xs">info@konserkuy.id</span>
+                            <a href="mailto:info@risolmayopremium.id" class="text-slate-400 text-xs hover:text-primary-400 transition-colors">info@risolmayopremium.id</a>
                         </div>
                     </li>
                     <li class="flex items-start">
@@ -165,7 +168,7 @@
                         </div>
                         <div>
                             <p class="text-white text-sm font-medium mb-1">Telepon</p>
-                            <span class="text-slate-400 text-xs">+62 123-4567-8910</span>
+                            <a href="tel:+6285950109136" class="text-slate-400 text-xs hover:text-primary-400 transition-colors">+62 859 5010 9136</a>
                         </div>
                     </li>
                 </ul>
@@ -186,15 +189,8 @@
         <div class="border-t border-slate-800 mt-12 pt-8">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <p class="text-slate-500 text-xs">
-                    &copy; {{ date('Y') }} KonserKUY. Hak Cipta Dilindungi.
+                    &copy; {{ date('Y') }} Risol Mayo Premium. Hak Cipta Dilindungi.
                 </p>
-                <div class="mt-4 md:mt-0 flex items-center space-x-3">
-                    <img src="{{ asset('images/payment/visa.svg') }}" alt="Visa" class="h-8">
-                    <img src="{{ asset('images/payment/mastercard.svg') }}" alt="Mastercard" class="h-8">
-                    <img src="{{ asset('images/payment/paypal.svg') }}" alt="PayPal" class="h-8">
-                    <img src="{{ asset('images/payment/gopay.svg') }}" alt="GoPay" class="h-8">
-                    <img src="{{ asset('images/payment/ovo.svg') }}" alt="OVO" class="h-8">
-                </div>
             </div>
         </div>
     </div>
